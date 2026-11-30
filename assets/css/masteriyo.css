@@ -826,7 +826,8 @@ body.masteriyo-courses-page {
 	fill: var(--wp--custom--color--icon-default);
 }
 
-/* masteriyo/single-course-immersive: the open header wears the brand fill; its title and counts take the button's ink. */
+/* masteriyo/single-course-immersive: the open header wears the brand fill; its number, title and counts take the button's ink. */
+.masteriyo-single-course--wrapper[data-layout="immersive"] .masteriyo-immersive-curriculum .masteriyo-single-body__main--curriculum-content-bottom__accordion.active > .masteriyo-single-body__main--curriculum-content-bottom__accordion--header::before,
 .masteriyo-single-course--wrapper[data-layout="immersive"] .masteriyo-immersive-curriculum .masteriyo-single-body__main--curriculum-content-bottom__accordion.active > .masteriyo-single-body__main--curriculum-content-bottom__accordion--header .masteriyo-single-body__main--curriculum-content-bottom__accordion--header-title,
 .masteriyo-single-course--wrapper[data-layout="immersive"] .masteriyo-immersive-curriculum .masteriyo-single-body__main--curriculum-content-bottom__accordion.active > .masteriyo-single-body__main--curriculum-content-bottom__accordion--header .masteriyo-single-body__main--curriculum-content-bottom__accordion--header-misc,
 .masteriyo-single-course--wrapper[data-layout="immersive"] .masteriyo-immersive-curriculum .masteriyo-single-body__main--curriculum-content-bottom__accordion.active > .masteriyo-single-body__main--curriculum-content-bottom__accordion--header .masteriyo-single-body__main--curriculum-content-bottom__accordion--header-misc .masteriyo-single-body-accordion-info {

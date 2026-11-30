@@ -153,6 +153,7 @@
 		},
 		"custom": {
 			"gap-scale": "var(--wp--custom--space-scale, 1)",
+			"block-gap": "max(4px, calc(clamp(1.5rem, 6vw, 2rem) * var(--wp--custom--gap-scale, 1)))",
 			"color": {
 				"neutral-50": "color-mix(in oklab, #F7F7F7, var(--wp--preset--color--primary, #1A1A1A) 6%)",
 				"neutral-100": "color-mix(in oklab, #ECECEC, var(--wp--preset--color--primary, #1A1A1A) 6%)",
@@ -2439,7 +2440,7 @@
 			}
 		},
 		"spacing": {
-			"blockGap": "max(4px, calc(clamp(1.5rem, 6vw, 2rem) * var(--wp--custom--gap-scale, 1)))",
+			"blockGap": "var(--wp--custom--block-gap)",
 			"padding": {
 				"top": "0",
 				"right": "var(--wp--preset--spacing--30)",

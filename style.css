@@ -1402,7 +1402,8 @@ body.admin-bar header.wp-block-template-part:has(.ext-header-sticky) {
 	top: var(--wp-admin--admin-bar--position-offset, var(--wp-admin--admin-bar--height, 32px));
 }
 
-@media (max-width: 782px) {
+/* WordPress unpins its admin bar only at 600px and below. */
+@media (max-width: 600px) {
 
 	body.admin-bar header.wp-block-template-part:has(.ext-header-sticky) {
 		top:0;
@@ -1691,7 +1692,7 @@ body.admin-bar:has(.entry-content > .ext-hero-section.ext-hero-section--full-scr
 	background-color: transparent;
 }
 
-@media (max-width: 782px) {
+@media (max-width: 600px) {
 
 	body.admin-bar:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:has(.ext-header-sticky.ext-header-sticky--floating-pill) {
 		top:

@@ -13,6 +13,10 @@ Extendable is a distinct, dynamic block theme designed as a canvas for your next
 
 == Changelog ==
 
+= 2.2.3 - 2026-12-01 =
+- Fixed: Grids losing a column on desktop in WordPress 7.2
+- Fixed: Masteriyo's open curriculum section number hard to read on some palettes
+
 = 2.2.2 - 2026-11-24 =
 - Fixed: With animations on, shop products stayed blank after moving to another page of results, and so did posts in a blog list set to change pages without reloading; anything that never gets its animation now shows after 3 seconds
 - Fixed: On dark palettes, hovering a closed section in Masteriyo's course content list hid its title, and the Courses page title could run under the view switch between phone and desktop widths

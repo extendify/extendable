@@ -37,7 +37,7 @@ if ( ! function_exists( 'extendable_support' ) ) :
 		} else {
 			$editor_style = 'style.css';
 		}
-		$editor_style = array_merge( (array) $editor_style, array( 'assets/css/inverse.css' ) );
+		$editor_style = array_merge( (array) $editor_style, array( 'assets/css/inverse.css', 'assets/css/dark-overlay.css' ) );
 		if ( class_exists( 'WooCommerce' ) ) {
 			$editor_style = array_merge( (array) $editor_style, array( 'assets/css/woocommerce.css' ) );
 		}
@@ -74,6 +74,13 @@ if ( ! function_exists( 'extendable_styles' ) ) :
 		wp_enqueue_style(
 			'extendable-inverse-style',
 			get_template_directory_uri() . '/assets/css/inverse.css',
+			array( 'extendable-style' ),
+			EXTENDABLE_THEME_VERSION
+		);
+
+		wp_enqueue_style(
+			'extendable-dark-overlay-style',
+			get_template_directory_uri() . '/assets/css/dark-overlay.css',
 			array( 'extendable-style' ),
 			EXTENDABLE_THEME_VERSION
 		);

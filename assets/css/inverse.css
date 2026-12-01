@@ -67,6 +67,7 @@
 	--wp--custom--color--icon-ink: var(--wp--custom--color--inverse-icon-ink);
 	--wp--custom--color--icon-surface: var(--wp--custom--color--inverse-icon-surface);
 	--wp--custom--color--neutral-950: var(--wp--custom--color--inverse-neutral-950);
+	--wp--custom--color--overlay-media: var(--wp--custom--color--inverse-overlay-media);
 	--wp--custom--color--overlay-scrim: var(--wp--custom--color--inverse-overlay-scrim);
 	--wp--custom--color--stroke-brand: var(--wp--custom--color--inverse-stroke-brand);
 	--wp--custom--color--stroke-brand-weak: var(--wp--custom--color--inverse-stroke-brand-weak);

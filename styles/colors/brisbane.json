@@ -232,7 +232,8 @@
 				"overlay-scrim": "#DEF4FFA9",
 				"highlight": "#646047"
 			},
-			"color-scheme": "dark"
+			"color-scheme": "dark",
+			"inverse-color-scheme": "light"
 		}
 	}
 }

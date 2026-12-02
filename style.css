@@ -1535,11 +1535,17 @@ body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-
 }
 
 /* Phone CTA: force white over the dark hero. Needed because the paragraph carries
-   WP's wp-elements-* link-color rule (preset primary), which beats .has-text-color
+   WP's wp-elements-* link-color rule (a preset colour), which beats .has-text-color
    inheritance on the inner <a>. Drops out at .is-past-hero so the phone reverts to theme. */
 body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:not(.is-past-hero):has(.ext-header-overlay.ext-header--dark) :is(.ext-nav-extras-phone, .ext-nav-extras-phone a):not(.cloned-for-mobile, .cloned-for-mobile *, .ext-mobile-menu, .ext-mobile-menu *),
 body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:has(.ext-header-glass.ext-header--dark) :is(.ext-nav-extras-phone, .ext-nav-extras-phone a):not(.cloned-for-mobile, .cloned-for-mobile *, .ext-mobile-menu, .ext-mobile-menu *) {
 	color: #fff !important;
+}
+
+/* The phone icon is an image, so the white text colour never reaches it. */
+body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:not(.is-past-hero):has(.ext-header-overlay.ext-header--dark) .ext-nav-extras-phone img:not(.cloned-for-mobile *, .ext-mobile-menu *),
+body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:has(.ext-header-glass.ext-header--dark) .ext-nav-extras-phone img:not(.cloned-for-mobile *, .ext-mobile-menu *) {
+	filter: var(--ext-header-dark-logo-filter);
 }
 
 body:has(.entry-content > .ext-hero-section.ext-hero-section--full-screen:first-child) header.wp-block-template-part:not(.is-past-hero):has(.ext-header-overlay.ext-header--dark) svg:not(.cloned-for-mobile *, .ext-mobile-menu *),

@@ -10,6 +10,6 @@
 		"spacing": {
 			"blockGap": "var:preset|spacing|20"
 		},
-		"css": "& .wp-social-link { color: var(--wp--custom--color--text-weak) !important; background-color: transparent !important; } & .wp-social-link a { padding: 0; } & .wp-social-link:hover { color: var(--wp--custom--color--text-strong) !important; }"
+		"css": "&:not(.has-icon-color) .wp-social-link { color: var(--wp--custom--color--text-weak) !important; } &:not(.has-icon-background-color) .wp-social-link { background-color: transparent !important; } & .wp-social-link a { padding: 0; } &:not(.has-icon-color) .wp-social-link:hover { color: var(--wp--custom--color--text-strong) !important; }"
 	}
 }

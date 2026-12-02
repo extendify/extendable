@@ -7,7 +7,7 @@
 		"core/group"
 	],
 	"styles": {
-		"css": "&:is(.has-tertiary-background-color.has-background *) { background-color: transparent !important; } &:is(.has-background-background-color.has-background *) { background-color: transparent !important; }",
+		"css": "&:not(.has-background):is(.has-tertiary-background-color.has-background *) { background-color: transparent !important; } &:not(.has-background):is(.has-background-background-color.has-background *) { background-color: transparent !important; }",
 		"blocks": {
 			"core/heading": {
 				"typography": {

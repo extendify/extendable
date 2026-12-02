@@ -1,13 +1,12 @@
 /*
  * A dark-overlay cover takes the palette's dark set: on a light palette every colour
- * points at its inverse twin, and the overlay paints the dark ground on every palette,
- * each behind its own color-scheme query.
+ * points at its inverse twin. The overlay is the block's own setting, never painted here.
  * Generated; edit the source, not this file.
  */
 
 @container style(--wp--custom--color-scheme: light) {
 
-	.wp-block-cover.is-style-ext-preset--dark-overlay {
+	.wp-block-cover.is-style-ext-preset--dark-overlay:not(.is-light) {
 		--wp--custom--color--background-base: var(--wp--custom--color--inverse-background-base);
 		--wp--custom--color--background-overlay: var(--wp--custom--color--inverse-background-overlay);
 		--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
@@ -119,18 +118,5 @@
 		--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--inverse-fill-brand-strong);
 		--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--inverse-text-on-brand);
 		color-scheme: var(--wp--custom--inverse-color-scheme, light) only;
-	}
-
-	.wp-block-cover.is-style-ext-preset--dark-overlay > .wp-block-cover__background {
-		background-color: var(--wp--custom--color--background-base) !important;
-		opacity: 0.8 !important;
-	}
-}
-
-@container style(--wp--custom--color-scheme: dark) {
-
-	.wp-block-cover.is-style-ext-preset--dark-overlay > .wp-block-cover__background {
-		background-color: var(--wp--custom--color--background-base) !important;
-		opacity: 0.8 !important;
 	}
 }

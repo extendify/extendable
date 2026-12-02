@@ -118,6 +118,6 @@
 }
 
 :where(.ext-inverse) {
-	background-color: var(--wp--custom--color--background-base);
 	color: var(--wp--custom--color--text-strong);
+	background-color: var(--wp--custom--color--background-base);
 }

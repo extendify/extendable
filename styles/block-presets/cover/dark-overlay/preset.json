@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Dark Overlay",
+	"slug": "ext-preset--dark-overlay",
+	"blockTypes": [
+		"core/cover"
+	],
+	"styles": {
+		"css": "&:not(.is-light) { --wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong); --wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak); --wp--custom--color--text-brand: var(--wp--custom--color--text-media-strong); --wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong); --wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak); --wp--custom--color--stroke-focus: var(--wp--custom--color--text-media-strong); --wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak); --wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover); --wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active); --wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak); --wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover); --wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong); --wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media); --wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover); --wp--custom--elements--button--hover--color--text: var(--wp--custom--color--text-on-media); --wp--custom--elements--button--active--color--background: var(--wp--custom--color--fill-media-strong-active); --wp--custom--elements--button--active--color--text: var(--wp--custom--color--text-on-media); --wp--custom--elements--button--focus--color--background: var(--wp--custom--color--fill-media-strong); --wp--custom--elements--button--focus--color--text: var(--wp--custom--color--text-on-media); color: var(--wp--custom--color--text-strong); }"
+	}
+}

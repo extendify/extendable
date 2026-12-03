@@ -13,9 +13,15 @@ Extendable is a distinct, dynamic block theme designed as a canvas for your next
 
 == Changelog ==
 
-= 2.2.3 - 2026-12-01 =
+= 2.2.3 - 2026-12-03 =
+- Added: Dark overlay style for photo covers
+- Updated: Default palette and card colours
 - Fixed: Grids losing a column on desktop in WordPress 7.2
 - Fixed: Masteriyo's open curriculum section number hard to read on some palettes
+- Fixed: Dark overlay style painting over a cover's own overlay settings
+- Fixed: Unreadable links on a light photo cover with a dark palette
+- Fixed: Social icon colours set in the block not showing
+- Fixed: Sticky headers sliding under the admin bar on small tablets
 
 = 2.2.2 - 2026-11-24 =
 - Fixed: With animations on, shop products stayed blank after moving to another page of results, and so did posts in a blog list set to change pages without reloading; anything that never gets its animation now shows after 3 seconds

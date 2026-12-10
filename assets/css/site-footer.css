@@ -1,0 +1,84 @@
+.ext-site-footer {
+	border-block-start: var(--wp--custom--footer--edge-width, 0) solid var(--wp--custom--footer--edge-color, var(--wp--custom--color--stroke-weak));
+	border-start-start-radius: var(--wp--custom--footer--radius, 0);
+	border-start-end-radius: var(--wp--custom--footer--radius, 0);
+}
+
+.ext-site-footer:not(.has-background):not(.ext-inverse) {
+	background-color: var(--wp--custom--color--background-sunken);
+}
+
+.ext-site-footer--slim:not(.has-background):not(.ext-inverse) {
+	background-color: var(--wp--custom--color--background-base);
+}
+
+.ext-site-footer :where(a:not(.wp-element-button)) {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+
+.ext-site-footer .wp-block-navigation .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+}
+
+.ext-site-footer__label {
+	font-family: var(--wp--preset--font-family--body);
+	font-weight: 500;
+	letter-spacing: var(--wp--custom--tracking--widest);
+	text-transform: uppercase;
+
+	&:not([class*="-font-size"]) {
+		font-size: var(--wp--preset--font-size--x-small);
+	}
+
+	&:not(.has-text-color) {
+		color: var(--wp--custom--color--text-weak);
+	}
+}
+
+.ext-site-footer .wp-block-site-title {
+	font-weight: 400;
+}
+
+.ext-site-footer .wp-block-site-title a {
+	text-decoration: none;
+}
+
+/* A big name and a small label share one top. */
+.ext-site-footer .wp-block-column > :first-child {
+	text-box: trim-start cap alphabetic;
+}
+
+.ext-site-footer :is(.ext-site-footer__stack, .wp-block-navigation.is-vertical):not([class*="-font-size"]) {
+	font-size: var(--wp--custom--text--label--font-size, var(--wp--preset--font-size--small));
+}
+
+.ext-site-footer :is(.ext-site-footer__stack > *, .wp-block-navigation.is-vertical .wp-block-navigation-item) {
+	line-height: 1.6;
+}
+
+/* Brand-coloured icons would outweigh the links. */
+.ext-site-footer .wp-block-social-links.is-style-logos-only:not(.has-icon-color) .wp-social-link {
+	color: currentcolor;
+}
+
+.ext-site-footer__bottom {
+	padding-block-start: var(--wp--preset--spacing--20);
+	border-block-start: var(--wp--custom--footer--bottom-rule, 0) solid var(--wp--custom--color--stroke-weak);
+
+	&:not(.has-text-color) {
+		color: var(--wp--custom--color--text-weak);
+	}
+
+	& p {
+		margin: 0;
+	}
+}
+
+.ext-site-footer__name {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+	margin-block: 0;
+}

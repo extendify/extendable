@@ -2530,6 +2530,11 @@
 			"area": "navigation-overlay"
 		},
 		{
+			"name": "site-menu",
+			"title": "Site Menu",
+			"area": "navigation-overlay"
+		},
+		{
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"

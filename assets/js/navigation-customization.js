@@ -106,7 +106,12 @@
 	}
 
 	function init() {
-		if (hasNewNavOverlay()) {
+		if (
+			hasNewNavOverlay() ||
+			document.querySelector(
+				'.ext-site-header .wp-block-navigation__responsive-dialog'
+			)
+		) {
 			return;
 		}
 

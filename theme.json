@@ -116,6 +116,16 @@
 					"slug": "diagonal-background-to-tertiary",
 					"gradient": "linear-gradient(to bottom right,var(--wp--preset--color--background) 50%,var(--wp--preset--color--tertiary) 50%)",
 					"name": "Diagonal background to tertiary"
+				},
+				{
+					"slug": "dark-fade-up",
+					"gradient": "linear-gradient(to top,rgb(0,0,0) 0%,rgb(0,0,0) 65%,rgba(0,0,0,0.966) 69.38%,rgba(0,0,0,0.875) 73.75%,rgba(0,0,0,0.747) 78.12%,rgba(0,0,0,0.600) 82.50%,rgba(0,0,0,0.453) 86.88%,rgba(0,0,0,0.325) 91.25%,rgba(0,0,0,0.234) 95.62%,rgba(0,0,0,0.200) 100%)",
+					"name": "Dark fade up"
+				},
+				{
+					"slug": "dark-fade-down",
+					"gradient": "linear-gradient(to bottom,rgb(0,0,0) 0%,rgb(0,0,0) 65%,rgba(0,0,0,0.966) 69.38%,rgba(0,0,0,0.875) 73.75%,rgba(0,0,0,0.747) 78.12%,rgba(0,0,0,0.600) 82.50%,rgba(0,0,0,0.453) 86.88%,rgba(0,0,0,0.325) 91.25%,rgba(0,0,0,0.234) 95.62%,rgba(0,0,0,0.200) 100%)",
+					"name": "Dark fade down"
 				}
 			],
 			"palette": [

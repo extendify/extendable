@@ -87,14 +87,27 @@
 	padding-inline: var(--wp--custom--nav-link--padding-inline, 0);
 	border: var(--wp--custom--nav-link--border-width, 0) solid var(--wp--custom--nav-link--border-color, transparent);
 	border-radius: var(--wp--custom--nav-link--radius, 0);
-	font-size: var(--wp--custom--nav-link--font-size, var(--wp--custom--text--label--font-size));
-	font-weight: var(--wp--custom--nav-link--font-weight, 400);
-	letter-spacing: var(--wp--custom--nav-link--letter-spacing, var(--wp--custom--tracking--normal));
-	text-transform: var(--wp--custom--nav-link--text-transform, none);
 	text-decoration: none;
 	text-underline-offset: 0.3em;
 	background-color: var(--wp--custom--nav-link--rest-fill, transparent);
 	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Each guard lets a Navigation's own type setting win. */
+.ext-site-header .wp-block-navigation:not([class*="-font-size"], [style*="font-size"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+	font-size: var(--wp--custom--nav-link--font-size, var(--wp--custom--text--label--font-size));
+}
+
+.ext-site-header .wp-block-navigation:not([style*="font-weight"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+	font-weight: var(--wp--custom--nav-link--font-weight, 400);
+}
+
+.ext-site-header .wp-block-navigation:not([style*="letter-spacing"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+	letter-spacing: var(--wp--custom--nav-link--letter-spacing, var(--wp--custom--tracking--normal));
+}
+
+.ext-site-header .wp-block-navigation:not([style*="text-transform"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+	text-transform: var(--wp--custom--nav-link--text-transform, none);
 }
 
 .ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *) {
@@ -326,7 +339,7 @@
 /* The blur sits on a ::before: on the bar it would trap the fixed phone menu. */
 @container style(--wp--custom--header--backdrop) and (not style(--wp--custom--header--backdrop: none)) {
 
-	:is(.ext-site-header:not(.ext-site-header--floating, .ext-site-header--boxes), .ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box):not(.has-background, .ext-brand),
+	:is(.ext-site-header:not(.ext-site-header--floating, .ext-site-header--boxes), .ext-site-header--floating > .ext-site-header__bar, .ext-is-scrolled > .ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box):not(.has-background, .ext-brand),
 	.ext-is-scrolled > .ext-site-header--boxes .ext-site-header__logo:not(.has-background) {
 		position: relative;
 		isolation: isolate;

@@ -37,7 +37,7 @@ if ( ! function_exists( 'extendable_support' ) ) :
 		} else {
 			$editor_style = 'style.css';
 		}
-		$editor_style = array_merge( (array) $editor_style, array( 'assets/css/inverse.css', 'assets/css/dark-overlay.css' ) );
+		$editor_style = array_merge( (array) $editor_style, array( 'assets/css/inverse.css', 'assets/css/dark-overlay.css', 'assets/css/site-header.css' ) );
 		if ( class_exists( 'WooCommerce' ) ) {
 			$editor_style = array_merge( (array) $editor_style, array( 'assets/css/woocommerce.css' ) );
 		}
@@ -81,6 +81,13 @@ if ( ! function_exists( 'extendable_styles' ) ) :
 		wp_enqueue_style(
 			'extendable-dark-overlay-style',
 			get_template_directory_uri() . '/assets/css/dark-overlay.css',
+			array( 'extendable-style' ),
+			EXTENDABLE_THEME_VERSION
+		);
+
+		wp_enqueue_style(
+			'extendable-site-header-style',
+			get_template_directory_uri() . '/assets/css/site-header.css',
 			array( 'extendable-style' ),
 			EXTENDABLE_THEME_VERSION
 		);
@@ -339,6 +346,28 @@ function extendable_enqueue_header_scripts() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'extendable_enqueue_header_scripts' );
+
+/**
+ * Load the site header script on a page that renders a site header frame.
+ *
+ * @param string $block_content The block's HTML.
+ * @param array  $block         The parsed block.
+ * @return string The block's HTML, unchanged.
+ */
+function extendable_enqueue_site_header_script( $block_content, $block ) {
+	if ( ! in_array( 'ext-site-header', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $block_content;
+	}
+	wp_enqueue_script(
+		'extendable-site-header',
+		get_template_directory_uri() . '/assets/js/site-header.js',
+		array(),
+		EXTENDABLE_THEME_VERSION,
+		true
+	);
+	return $block_content;
+}
+add_filter( 'render_block_core/group', 'extendable_enqueue_site_header_script', 10, 2 );
 
 /**
  * Navigation customizations

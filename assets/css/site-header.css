@@ -181,11 +181,181 @@
 	}
 }
 
+:root:has(.wp-block-post-content > .wp-block-cover.alignfull:first-child)
+	.wp-block-template-part:has(> .ext-site-header--over-hero) {
+	margin-block-end: calc(-1 * var(--ext-site-header-h, var(--wp--preset--spacing--60)));
+}
+
+:root:has(.wp-block-post-content > .wp-block-cover.alignfull:first-child)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating) {
+	border-block-end-color: transparent;
+	box-shadow: none;
+
+	&:not(.has-background, .ext-brand) {
+		background-color: transparent;
+	}
+
+	&:not(.has-text-color, .ext-brand) {
+		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
+	}
+}
+
+:root:has(.wp-block-post-content > .wp-block-cover.alignfull.is-light:first-child)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating):not(.has-text-color, .ext-brand) {
+	color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
+}
+
+.ext-site-header--floating,
+.ext-site-header--boxes {
+	padding-block-end: 0;
+	border-block-end: 0;
+
+	&:not(.has-background) {
+		background-color: transparent;
+	}
+}
+
+.ext-is-scrolled > :is(.ext-site-header--floating, .ext-site-header--boxes) {
+	border-block-end-width: 0;
+	box-shadow: none;
+
+	&:not(.has-background) {
+		background-color: transparent;
+	}
+}
+
+.ext-site-header--floating > .ext-site-header__bar {
+	padding-block: var(--wp--preset--spacing--10);
+	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
+	box-shadow: var(--wp--custom--shadow--raised, none);
+
+	&:not(.has-background) {
+		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
+	}
+}
+
+.ext-is-scrolled > .ext-site-header--floating > .ext-site-header__bar {
+	box-shadow: var(--wp--custom--shadow--overlay, none);
+
+	&:not(.has-background) {
+		background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+	}
+}
+
+.ext-site-header--boxes .wp-block-site-title:not([class*="-font-size"]) {
+	font-size: var(--wp--preset--font-size--medium-plus);
+}
+
+.ext-site-header__box {
+	border: var(--wp--custom--header--edge-width, 0) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
+	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
+	box-shadow: var(--wp--custom--shadow--raised, none);
+
+	&:not(.has-background) {
+		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
+	}
+
+	&:not(.has-text-color) {
+		color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
+	}
+
+	& p {
+		margin: 0;
+	}
+
+	& p a:where(:not(.has-text-color)) {
+		color: inherit;
+	}
+}
+
+.ext-is-scrolled .ext-site-header__box:not(.has-background) {
+	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+}
+
+.ext-site-header--boxes:not(.ext-site-header--tray) > .ext-site-header__row {
+	align-items: stretch;
+}
+
+/* The menu box shrinks first, so the name and button never wrap. */
+@media (min-width: 600px) {
+
+	.ext-site-header__row > :not(:has(.wp-block-navigation)) {
+		flex-shrink: 0;
+	}
+}
+
+/* A later sibling box with its own stacking context would cover the open menu. */
+.ext-site-header__box:has(.is-menu-open) {
+	position: relative;
+	z-index: 1;
+}
+
+.ext-site-header--boxes .ext-site-header__logo {
+	display: flex;
+	align-items: center;
+	margin-inline-start: calc(-1 * var(--wp--preset--spacing--20));
+	border: var(--wp--custom--header--edge-width, 0) solid transparent;
+	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
+	transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ext-is-scrolled > .ext-site-header--boxes .ext-site-header__logo:not(.has-background) {
+	border-color: var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
+	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+	box-shadow: var(--wp--custom--shadow--raised, none);
+}
+
+/* Equal outer columns keep the tray on the centre line, whatever the name's length. */
+.ext-site-header--tray > .ext-site-header__row {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+
+	& > .wp-block-buttons {
+		justify-self: end;
+	}
+}
+
+@media (max-width: 480px) {
+
+	.ext-site-header--tray > .ext-site-header__row {
+		grid-template-columns: 1fr auto;
+	}
+}
+
+/* The blur sits on a ::before: on the bar it would trap the fixed phone menu. */
+@container style(--wp--custom--header--backdrop) and (not style(--wp--custom--header--backdrop: none)) {
+
+	:is(.ext-site-header:not(.ext-site-header--floating, .ext-site-header--boxes), .ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box):not(.has-background, .ext-brand),
+	.ext-is-scrolled > .ext-site-header--boxes .ext-site-header__logo:not(.has-background) {
+		position: relative;
+		isolation: isolate;
+		background-color: transparent;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
+			backdrop-filter: var(--wp--custom--header--backdrop, none);
+		}
+	}
+
+	:root:has(.wp-block-post-content > .wp-block-cover.alignfull:first-child)
+		.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating, .ext-site-header--boxes)::before {
+		background-color: transparent;
+		backdrop-filter: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	.wp-block-template-part:has(> .ext-site-header),
 	.ext-site-header,
-	.ext-site-header .wp-block-navigation-item__content {
+	.ext-site-header .wp-block-navigation-item__content,
+	.ext-site-header__logo {
 		transition: none;
 	}
 }

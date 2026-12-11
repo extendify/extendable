@@ -248,6 +248,7 @@
 
 .ext-site-header--floating > .ext-site-header__bar {
 	padding-block: var(--wp--preset--spacing--10);
+	border: var(--wp--custom--header--box-edge-width, var(--wp--custom--header--edge-width, 0)) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
 	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
 	box-shadow: var(--wp--custom--shadow--raised, none);
 

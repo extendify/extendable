@@ -285,12 +285,19 @@
 	flex-wrap: wrap;
 }
 
-.ext-site-header .ext-nav-extras > *,
-.ext-site-header .ext-nav-extras > .wp-block-template-part > *,
+.ext-site-header .ext-nav-extras > :not(.wp-block-group, .wp-block-template-part),
 .ext-site-header .ext-nav-extras > .wp-block-group > *,
+.ext-site-header .ext-nav-extras > .wp-block-template-part > .wp-block-group > *,
 .ext-site-menu > .wp-block-group > *,
 .ext-site-menu > .wp-block-template-part > .wp-block-group > * {
 	flex-shrink: 0;
+}
+
+/* Unless the extras' wrapper shrinks, its items never wrap and spill over the next cell. */
+.ext-site-header .ext-nav-extras > :is(.wp-block-group, .wp-block-template-part),
+.ext-site-header .ext-nav-extras > .wp-block-template-part > .wp-block-group {
+	min-width: 0;
+	flex-shrink: 1;
 }
 
 /* Core folds the menu at 600px, too late for a row of five links and the extras. */

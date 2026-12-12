@@ -20,6 +20,36 @@ Extendable WordPress Theme, Copyright (C) 2021-2025 Extendify Inc.
 Extendable therefore is also distributed under the terms of the GNU GPL.
 */
 
+/* design-extras:start */
+
+/*
+ * Design-system extras: small additions a part's design needs that theme.json has no
+ * hook for. One block, not a file per part.
+ * Generated; edit the source, not this block.
+ */
+@keyframes ext-marquee-scroll {
+
+	from { transform: translateX(0); }
+
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.ext-marquee {
+		overflow: hidden;
+	}
+
+	.ext-marquee > * {
+		display: inline-flex;
+		width: max-content;
+		white-space: nowrap;
+		animation: ext-marquee-scroll 48s linear infinite;
+	}
+}
+
+/* design-extras:end */
+
 /* retired-names:start */
 
 /*

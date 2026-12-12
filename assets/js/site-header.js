@@ -10,16 +10,7 @@
 	const before = header.previousElementSibling;
 	const strip = before?.matches('.wp-block-template-part') ? before : null;
 	const has = (name) => header.classList.contains(`ext-site-header--${name}`);
-	const autohide = ['sticky', 'autohide', 'away'].some(has)
-		? has('autohide')
-		: getComputedStyle(part)
-				.getPropertyValue('--wp--custom--header--scroll')
-				.trim() === 'hide';
-
-	// Without style queries a relative part keeps the sticky offset.
-	if (getComputedStyle(part).position !== 'sticky') {
-		part.style.top = 'auto';
-	}
+	const autohide = has('autohide');
 
 	const measure = () => {
 		root.style.setProperty('--ext-site-header-h', `${part.offsetHeight}px`);

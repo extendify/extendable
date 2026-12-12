@@ -1,6 +1,6 @@
 /* Only the part's wrapper can stick; core's position-offset is not set on it. */
 .wp-block-template-part:has(> .ext-site-header) {
-	position: var(--wp--custom--header--position, sticky);
+	position: sticky;
 	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--ext-site-strip-h, 0px));
 	z-index: 50;
 	transition: transform 0.3s ease;
@@ -22,13 +22,6 @@
 .wp-block-template-part:has(> .ext-site-header--away) {
 	position: relative;
 	top: auto;
-}
-
-@container style(--wp--custom--header--position: relative) {
-
-	.wp-block-template-part:has(> .ext-site-header):not(:has(> .ext-site-header--sticky, > .ext-site-header--autohide)) {
-		top: auto;
-	}
 }
 
 /* Only while hidden: a transform at rest traps the open phone menu. */

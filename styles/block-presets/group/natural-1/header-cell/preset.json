@@ -5,6 +5,6 @@
 	"slug": "ext-preset--group--natural-1--header-cell",
 	"blockTypes": ["core/group"],
 	"styles": {
-		"css": ""
+		"css": "& { --wp--custom--block-gap: var(--wp--preset--spacing--20); }"
 	}
 }

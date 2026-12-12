@@ -7,7 +7,8 @@
 		return;
 	}
 	const root = document.documentElement;
-	const strip = part.querySelector(':scope > .ext-site-strip');
+	const before = header.previousElementSibling;
+	const strip = before?.matches('.wp-block-template-part') ? before : null;
 	const has = (name) => header.classList.contains(`ext-site-header--${name}`);
 	const autohide = ['sticky', 'autohide', 'away'].some(has)
 		? has('autohide')

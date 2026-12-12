@@ -2551,6 +2551,11 @@
 			"area": "uncategorized"
 		},
 		{
+			"name": "header-strip",
+			"title": "Header Strip",
+			"area": "uncategorized"
+		},
+		{
 			"name": "mobile-menu",
 			"title": "Mobile Menu",
 			"area": "navigation-overlay"

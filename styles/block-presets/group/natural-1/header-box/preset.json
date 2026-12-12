@@ -20,6 +20,7 @@
 				"bottom": "var(--wp--preset--spacing--10)",
 				"left": "var(--wp--preset--spacing--20)"
 			}
-		}
+		},
+		"css": "& { border: 0 solid var(--wp--custom--color--stroke-weak); } & p { margin: 0; } & p a:where(:not(.has-text-color)) { color: inherit; }"
 	}
 }

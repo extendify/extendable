@@ -40,33 +40,12 @@
 	transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.is-style-ext-preset--group--natural-1--header-bar {
-	padding-block: var(--wp--custom--header--padding, var(--wp--preset--spacing--30));
-	border-block-end: var(--wp--custom--header--edge-width, 0) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
-
-	&:not(.has-background, .ext-brand) {
-		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
-	}
-}
-
-:is(.is-style-ext-preset--group--natural-1--header-bar, .is-style-ext-preset--group--natural-1--header-clear):not(.has-text-color, .ext-brand) {
-	color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
-}
-
 .ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-bar {
 	border-block-end-width: var(--wp--custom--header--stuck-edge-width, var(--wp--custom--border-width--1));
 	box-shadow: var(--wp--custom--header--stuck-shadow, none);
 
 	&:not(.has-background, .ext-brand) {
 		background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
-	}
-}
-
-.is-style-ext-preset--group--natural-1--header-clear {
-	padding-block: var(--wp--custom--header--padding, var(--wp--preset--spacing--30)) 0;
-
-	&:not(.has-background) {
-		background-color: transparent;
 	}
 }
 
@@ -84,72 +63,22 @@
 	white-space: nowrap;
 }
 
-/* Link shapes are for the row; the open phone menu stays a plain list. */
 .is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation-item__content:not(.is-menu-open *) {
-	padding-block: var(--wp--custom--nav-link--padding-block, var(--wp--preset--spacing--10));
-	padding-inline: var(--wp--custom--nav-link--padding-inline, 0);
-	border: var(--wp--custom--nav-link--border-width, 0) solid var(--wp--custom--nav-link--border-color, transparent);
-	border-radius: var(--wp--custom--nav-link--radius, 0);
-	text-decoration: none;
-	text-underline-offset: 0.3em;
-	background-color: var(--wp--custom--nav-link--rest-fill, transparent);
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Each guard lets a Navigation's own type setting win. */
-.is-style-ext-preset--navigation--natural-1--header-menu:not([class*="-font-size"], [style*="font-size"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
-	font-size: var(--wp--custom--nav-link--font-size, var(--wp--custom--text--label--font-size));
-}
-
-.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="font-weight"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
-	font-weight: var(--wp--custom--nav-link--font-weight, 400);
-}
-
-.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="letter-spacing"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
-	letter-spacing: var(--wp--custom--nav-link--letter-spacing, var(--wp--custom--tracking--normal));
-}
-
-.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="text-transform"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
-	text-transform: var(--wp--custom--nav-link--text-transform, none);
-}
-
+/* Core's link colour and list margin outrank anything a block style's css can write. */
 .is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	color: var(--wp--custom--nav-link--rest-ink, currentColor);
-}
-
-.is-style-ext-preset--navigation--natural-1--header-menu .current-menu-item > .wp-block-navigation-item__content:not(.is-menu-open *) {
-	text-decoration-line: var(--wp--custom--nav-link--current-decoration, underline);
-	background-color: var(--wp--custom--nav-link--hover-fill, transparent);
-}
-
-.is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
-	text-decoration-line: var(--wp--custom--nav-link--hover-decoration, none);
-	background-color: var(--wp--custom--nav-link--hover-fill, transparent);
 }
 
 .is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
 	color: var(--wp--custom--nav-link--hover-ink, var(--wp--custom--color--text-weak));
 }
 
+/* The word, not an unfilled link's hover pad, meets the page margin. */
 .is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation__container:not(.is-menu-open *) {
-	column-gap: var(--wp--custom--nav-link--gap, var(--wp--style--block-gap));
-
-	/* The word, not an unfilled link's hover pad, meets the page margin. */
 	margin-inline: calc(-1 * var(--wp--custom--nav-link--edge-inset, 0));
-
-	& > .wp-block-navigation-item + .wp-block-navigation-item {
-		border-inline-start: var(--wp--custom--nav-link--divider-width, 0) solid var(--wp--custom--nav-link--divider-color, var(--wp--custom--color--stroke-weak));
-	}
-
-	& > .wp-block-navigation-item:first-child > .wp-block-navigation-item__content {
-		border-start-start-radius: var(--wp--custom--nav-link--ends-radius, 0);
-		border-end-start-radius: var(--wp--custom--nav-link--ends-radius, 0);
-	}
-
-	& > .wp-block-navigation-item:last-child > .wp-block-navigation-item__content {
-		border-start-end-radius: var(--wp--custom--nav-link--ends-radius, 0);
-		border-end-end-radius: var(--wp--custom--nav-link--ends-radius, 0);
-	}
 }
 
 .ext-site-header .is-vertical > .is-style-ext-preset--navigation--natural-1--header-menu:last-child .wp-block-navigation__container:not(.is-menu-open *) {
@@ -159,17 +88,6 @@
 /* An empty part still prints its wrapper. */
 .wp-block-template-part:has(> .ext-site-header) > .wp-block-template-part:not(:has(*)) {
 	display: none;
-}
-
-.is-style-ext-preset--group--natural-1--header-strip {
-
-	&:not(.has-link-color) a {
-		color: inherit;
-	}
-
-	& p {
-		margin: 0;
-	}
 }
 
 .ext-site-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.has-background) {
@@ -194,26 +112,7 @@
 }
 
 .is-style-ext-preset--group--natural-1--header-box {
-	border: var(--wp--custom--header--box-edge-width, var(--wp--custom--header--edge-width, 0)) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
-	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
-	box-shadow: var(--wp--custom--shadow--raised, none);
 	transition: background-color 0.25s ease, box-shadow 0.25s ease;
-
-	&:not(.has-background) {
-		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
-	}
-
-	&:not(.has-text-color) {
-		color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
-	}
-
-	& p {
-		margin: 0;
-	}
-
-	& p a:where(:not(.has-text-color)) {
-		color: inherit;
-	}
 }
 
 .ext-is-scrolled .is-style-ext-preset--group--natural-1--header-box:not(.has-background) {
@@ -417,7 +316,7 @@
 	& .is-style-ext-preset--group--natural-1--header-box {
 
 		&:not(.has-text-color, .ext-brand) {
-			color: var(--wp--custom--header--box-over-hero-ink, var(--wp--custom--header--ink, var(--wp--custom--color--text-strong)));
+			color: var(--wp--custom--header--box-over-hero-ink, var(--wp--custom--color--text-strong));
 		}
 
 		&:not(.has-border-color) {

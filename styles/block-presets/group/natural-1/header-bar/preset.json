@@ -14,6 +14,7 @@
 				"top": "var(--wp--preset--spacing--30)",
 				"bottom": "var(--wp--preset--spacing--30)"
 			}
-		}
+		},
+		"css": "& { border-block-end: 0 solid var(--wp--custom--color--stroke-weak); }"
 	}
 }

@@ -8,6 +8,7 @@
 		"color": {
 			"background": "var(--wp--custom--color--fill-brand-strong)",
 			"text": "var(--wp--custom--color--text-on-brand)"
-		}
+		},
+		"css": "&:not(.has-link-color) a { color: inherit; } & p { margin: 0; }"
 	}
 }

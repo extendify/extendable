@@ -9,6 +9,7 @@
 			"fontWeight": "400",
 			"letterSpacing": "var(--wp--custom--tracking--normal)",
 			"textTransform": "none"
-		}
+		},
+		"css": "& .wp-block-navigation-item__content:not(.is-menu-open *) { padding-block: var(--wp--preset--spacing--10); padding-inline: 0; border: 0 solid transparent; border-radius: 0; text-decoration: none; text-underline-offset: 0.3em; background-color: transparent; } & .current-menu-item > .wp-block-navigation-item__content:not(.is-menu-open *) { text-decoration-line: underline; background-color: transparent; } & .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) { text-decoration-line: none; background-color: transparent; } & .wp-block-navigation__container:not(.is-menu-open *) { column-gap: var(--wp--style--block-gap); } & .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item + .wp-block-navigation-item { border-inline-start: 0 solid var(--wp--custom--color--stroke-weak); } &:not([class*=\"-font-size\"], [style*=\"font-size\"]) .wp-block-navigation-item__content:not(.is-menu-open *) { font-size: var(--wp--custom--text--label--font-size); } &:not([style*=\"font-weight\"]) .wp-block-navigation-item__content:not(.is-menu-open *) { font-weight: 400; } &:not([style*=\"letter-spacing\"]) .wp-block-navigation-item__content:not(.is-menu-open *) { letter-spacing: var(--wp--custom--tracking--normal); } &:not([style*=\"text-transform\"]) .wp-block-navigation-item__content:not(.is-menu-open *) { text-transform: none; }"
 	}
 }

@@ -266,6 +266,73 @@
 	}
 }
 
+/* Without this a squeezed extras item wraps inside itself ("Log / in"). */
+.ext-site-header .ext-nav-extras {
+	flex-wrap: nowrap;
+
+	& :is(p, a, .wp-block-button__link) {
+		white-space: nowrap;
+	}
+
+	& > *,
+	& > .wp-block-template-part > * {
+		flex-shrink: 0;
+	}
+
+	& .wp-block-social-links:not([style*="gap"]) {
+		flex: 0 0 auto;
+		width: auto;
+		justify-content: flex-start;
+		gap: var(--wp--style--block-gap, 0.5em);
+	}
+}
+
+/* Core folds the menu at 600px, too late for a row of five links and the extras. */
+@media (max-width: 1023px) {
+
+	.ext-site-header .wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+		display: none;
+	}
+
+	.ext-site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.ext-site-header .ext-site-header__row {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: space-between;
+
+		& > .ext-site-header__brand {
+			order: 0;
+			flex: 1 1 auto;
+			justify-content: flex-start;
+		}
+
+		& > .ext-nav-extras {
+			order: 1;
+		}
+
+		& > .ext-site-header__menu {
+			order: 2;
+			flex: 0 0 auto;
+			justify-content: flex-end;
+		}
+	}
+}
+
+@media (max-width: 599px) {
+
+	.ext-site-header .ext-nav-extras {
+		display: none;
+	}
+
+	.ext-site-header .wp-block-site-logo img {
+		max-height: var(--wp--custom--header--logo-phone-max, 40px);
+		width: auto;
+	}
+}
+
 /* A later sibling cell with its own stacking context would cover the open menu. */
 .ext-site-header__menu:has(.is-menu-open) {
 	position: relative;

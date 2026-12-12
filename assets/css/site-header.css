@@ -69,8 +69,8 @@
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Core's link colour and list margin outrank anything a block style's css can write. */
-.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *) {
+/* Core's link colour and list margin outrank anything a block style's css can write; dropdown links take the dropdown's ink. */
+.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *, .wp-block-navigation__submenu-container *) {
 	color: var(--wp--custom--nav-link--rest-ink, currentColor);
 }
 
@@ -98,6 +98,24 @@
 
 .ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation__responsive-container.is-menu-open:not(.has-text-color) {
 	color: var(--wp--custom--color--text-strong);
+}
+
+.ext-site-header .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container:not(.has-background) {
+	border-color: var(--wp--custom--color--stroke-weak);
+	background-color: var(--wp--custom--color--background-base);
+}
+
+.ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container:not(.has-text-color) {
+	color: var(--wp--custom--color--text-strong);
+}
+
+/* A row too narrow folds the menu instead; a wrapped menu reads as two menus. */
+.ext-site-header .wp-block-navigation__container:not(.is-menu-open *) {
+	flex-wrap: nowrap;
+}
+
+.ext-site-header .wp-block-navigation-item__content:not(.is-menu-open *) {
+	white-space: nowrap;
 }
 
 .ext-site-menu {
@@ -235,6 +253,37 @@
 	}
 }
 
+/* site-header.js folds a wider row whose content still does not fit. */
+.ext-site-header--folded .wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+	display: none;
+}
+
+.ext-site-header--folded .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: flex;
+}
+
+.ext-site-header--folded .ext-site-header__row {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+
+	& > .ext-site-header__brand {
+		order: 0;
+		flex: 1 1 auto;
+		justify-content: flex-start;
+	}
+
+	& > .ext-nav-extras {
+		order: 1;
+	}
+
+	& > .ext-site-header__menu {
+		order: 2;
+		flex: 0 0 auto;
+		justify-content: flex-end;
+	}
+}
+
 @media (max-width: 599px) {
 
 	.ext-site-header .ext-nav-extras {
@@ -313,7 +362,11 @@
 
 	/* Only top-level links sit on the photo; boxes, dropdowns and the open menu keep page names. */
 	& .wp-block-navigation__container:not(.is-menu-open *, .is-style-ext-preset--group--natural-1--header-box *) > .wp-block-navigation-item {
-		--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
+
+		/* Painted, not re-pointed, so the dropdown inside keeps the page's edge. */
+		& + .wp-block-navigation-item {
+			border-inline-start-color: var(--wp--custom--color--stroke-media-weak);
+		}
 
 		& > .wp-block-navigation-item__content {
 			--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);

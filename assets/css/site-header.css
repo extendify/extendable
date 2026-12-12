@@ -236,6 +236,28 @@
 	align-items: stretch;
 }
 
+/* Equal outer columns keep the middle cell on the page centre line; a long name wraps inside half the row. */
+.ext-site-header__row.is-layout-grid {
+	grid-template-columns: minmax(0, 1fr) fit-content(50%) minmax(0, 1fr);
+	align-items: center;
+
+	& > * {
+		min-width: 0;
+	}
+
+	& > :nth-child(1) {
+		justify-self: start;
+	}
+
+	& > :nth-child(2) {
+		justify-self: center;
+	}
+
+	& > :nth-child(3) {
+		justify-self: end;
+	}
+}
+
 /* The menu cell shrinks first, so the name and button never wrap. */
 @media (min-width: 600px) {
 

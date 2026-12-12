@@ -33,14 +33,32 @@
 						(cell) => getComputedStyle(cell).flexBasis === '100%'
 					)
 				: [];
-		const saved = row.style.cssText;
+		const shown = lines.map((cell) => cell.style.display);
+		const forced = {
+			width: 'max-content',
+			'max-width': 'none',
+			'flex-wrap': 'nowrap',
+			'grid-template-columns': 'repeat(3,max-content)',
+		};
+		const saved = Object.keys(forced).map((name) => [
+			name,
+			row.style.getPropertyValue(name),
+			row.style.getPropertyPriority(name),
+		]);
 		lines.forEach((cell) => cell.style.setProperty('display', 'none'));
-		row.style.cssText +=
-			';width:max-content;max-width:none;flex-wrap:nowrap;grid-template-columns:repeat(3,max-content)';
+		Object.entries(forced).forEach(([name, value]) =>
+			row.style.setProperty(name, value)
+		);
 		const total = row.offsetWidth;
 		const [start, middle, end] = cells.map((cell) => cell.offsetWidth);
-		row.style.cssText = saved;
-		lines.forEach((cell) => cell.style.removeProperty('display'));
+		saved.forEach(([name, value, priority]) =>
+			value
+				? row.style.setProperty(name, value, priority)
+				: row.style.removeProperty(name)
+		);
+		lines.forEach((cell, i) => {
+			cell.style.display = shown[i];
+		});
 		// The centred grid caps its middle cell at half the row.
 		return row.matches('.is-layout-grid')
 			? total + Math.max(0, middle - start - end)
@@ -73,6 +91,10 @@
 	if (row) {
 		window.addEventListener('resize', fit);
 		document.fonts?.ready.then(refit);
+		// A late logo or a cart count changes the cells without resizing the row.
+		const watcher = new ResizeObserver(refit);
+		watcher.observe(row);
+		[...row.children].forEach((cell) => watcher.observe(cell));
 		refit();
 	}
 
@@ -81,7 +103,11 @@
 	const update = () => {
 		queued = false;
 		const y = window.scrollY;
-		part.classList.toggle('ext-is-scrolled', y > 8);
+		if (y > 16) {
+			part.classList.add('ext-is-scrolled');
+		} else if (y < 4) {
+			part.classList.remove('ext-is-scrolled');
+		}
 		if (!autohide) {
 			return;
 		}

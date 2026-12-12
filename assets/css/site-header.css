@@ -74,8 +74,13 @@
 	color: var(--wp--custom--nav-link--rest-ink, currentColor);
 }
 
-.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *, .wp-block-navigation__submenu-container *):is(:hover, :focus-visible) {
 	color: var(--wp--custom--nav-link--hover-ink, var(--wp--custom--color--text-weak));
+}
+
+.ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container:not(.has-text-color) .wp-block-navigation-item__content:is(:hover, :focus-visible) {
+	color: var(--wp--custom--color--text-strong);
+	text-decoration: underline;
 }
 
 /* The word, not an unfilled link's hover pad, meets the page margin. */

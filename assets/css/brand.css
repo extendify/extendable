@@ -1,0 +1,38 @@
+/*
+ * The accent band as a class: add ext-brand to a section. Its text, strokes, icons and
+ * focus ring take the brand twins; a button inside takes the page's fill and ink.
+ * Generated; edit the source, not this file.
+ */
+
+.ext-brand {
+	--wp--custom--color--background-base: var(--wp--custom--color--fill-brand-strong);
+	--wp--custom--color--text-strong: var(--wp--custom--color--brand-text-strong);
+	--wp--custom--color--text-weak: var(--wp--custom--color--brand-text-weak);
+	--wp--custom--color--text-brand: var(--wp--custom--color--brand-text-strong);
+	--wp--custom--color--text-brand-strong: var(--wp--custom--color--brand-text-strong);
+	--wp--custom--color--stroke-strong: var(--wp--custom--color--brand-stroke-strong);
+	--wp--custom--color--stroke-weak: var(--wp--custom--color--brand-stroke-weak);
+	--wp--custom--color--stroke-weaker: var(--wp--custom--color--brand-stroke-weak);
+	--wp--custom--color--stroke-brand: var(--wp--custom--color--brand-stroke-strong);
+	--wp--custom--color--stroke-brand-weak: var(--wp--custom--color--brand-stroke-weak);
+	--wp--custom--color--stroke-focus: var(--wp--custom--color--brand-stroke-focus);
+	--wp--custom--color--icon-default: var(--wp--custom--color--brand-text-strong);
+	--wp--custom--color--icon-brand: var(--wp--custom--color--brand-text-strong);
+	--wp--preset--color--background: var(--wp--custom--color--fill-brand-strong);
+	--wp--preset--color--foreground: var(--wp--custom--color--brand-text-strong);
+	--wp--preset--color--foreground-alt: var(--wp--custom--color--brand-text-weak);
+	--wp--preset--color--primary: var(--wp--custom--color--brand-text-strong);
+	--wp--custom--elements--button--color--background: var(--wp--custom--color--brand-button);
+	--wp--custom--elements--button--color--text: var(--wp--custom--color--brand-button-text);
+	--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--brand-button);
+	--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--brand-button-text);
+	--wp--custom--elements--button--active--color--background: var(--wp--custom--color--brand-button);
+	--wp--custom--elements--button--active--color--text: var(--wp--custom--color--brand-button-text);
+	--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--brand-button);
+	--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--brand-button-text);
+}
+
+:where(.ext-brand) {
+	color: var(--wp--custom--color--text-strong);
+	background-color: var(--wp--custom--color--background-base);
+}

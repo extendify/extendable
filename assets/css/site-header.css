@@ -228,9 +228,9 @@
 	align-items: stretch;
 }
 
-/* Equal outer columns keep the middle cell on the page centre line; a long name wraps inside half the row. */
+/* Equal outer columns centre the middle cell, but not below their content's width, or extras overlap it. */
 .ext-site-header__row.is-layout-grid {
-	grid-template-columns: minmax(0, 1fr) fit-content(50%) minmax(0, 1fr);
+	grid-template-columns: minmax(min-content, 1fr) fit-content(50%) minmax(min-content, 1fr);
 	align-items: center;
 
 	& > * {
@@ -258,25 +258,39 @@
 	}
 }
 
-/* Without this a squeezed extras item wraps inside itself ("Log / in"). */
+/* Extras that do not fit wrap as whole items; one wrapped inside itself reads "Log / in". */
 .ext-site-header .ext-nav-extras {
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
+}
+
+.ext-site-header .ext-nav-extras,
+.ext-site-menu {
 
 	& :is(p, a, .wp-block-button__link) {
 		white-space: nowrap;
-	}
-
-	& > *,
-	& > .wp-block-template-part > * {
-		flex-shrink: 0;
 	}
 
 	& .wp-block-social-links:not([style*="gap"]) {
 		flex: 0 0 auto;
 		width: auto;
 		justify-content: flex-start;
-		gap: var(--wp--style--block-gap, 0.5em);
+		gap: inherit;
 	}
+}
+
+.ext-site-header .ext-nav-extras > .wp-block-group,
+.ext-site-header .ext-nav-extras > .wp-block-template-part > .wp-block-group,
+.ext-site-menu > .wp-block-group,
+.ext-site-menu > .wp-block-template-part > .wp-block-group {
+	flex-wrap: wrap;
+}
+
+.ext-site-header .ext-nav-extras > *,
+.ext-site-header .ext-nav-extras > .wp-block-template-part > *,
+.ext-site-header .ext-nav-extras > .wp-block-group > *,
+.ext-site-menu > .wp-block-group > *,
+.ext-site-menu > .wp-block-template-part > .wp-block-group > * {
+	flex-shrink: 0;
 }
 
 /* Core folds the menu at 600px, too late for a row of five links and the extras. */
@@ -321,7 +335,6 @@
 
 	.ext-site-header .wp-block-site-logo img {
 		max-height: var(--wp--custom--header--logo-phone-max, 40px);
-		width: auto;
 	}
 }
 
@@ -356,8 +369,14 @@
 	}
 
 	& .wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
-		border-block-end-color: transparent;
-		box-shadow: none;
+
+		&:not(.has-border-color) {
+			border-block-end-color: transparent;
+		}
+
+		&:not([style*="shadow"]) {
+			box-shadow: none;
+		}
 
 		&:not(.has-background, .ext-brand) {
 			background-color: transparent;
@@ -382,6 +401,10 @@
 
 	&:not(.has-text-color, .ext-brand) {
 		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
+	}
+
+	& .ext-nav-extras p:not(.has-text-color) a:not(.has-link-color, .has-text-color, .wp-block-button__link) {
+		color: inherit;
 	}
 
 	& .is-style-ext-preset--group--natural-1--header-box {

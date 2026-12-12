@@ -309,6 +309,21 @@
 		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
 	}
 
+	/* Only top-level links sit on the photo; boxes, dropdowns and the open menu keep page names. */
+	& .wp-block-navigation__container:not(.is-menu-open *, .is-style-ext-preset--group--natural-1--header-box *) > .wp-block-navigation-item {
+		--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
+
+		& > .wp-block-navigation-item__content {
+			--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);
+			--wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak);
+			--wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong);
+			--wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak);
+			--wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover);
+			--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
+			--wp--custom--color--background-base: var(--wp--custom--color--fill-media-weak);
+		}
+	}
+
 	& .ext-nav-extras p:not(.has-text-color) a:not(.has-link-color, .has-text-color, .wp-block-button__link) {
 		color: inherit;
 	}

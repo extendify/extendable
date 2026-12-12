@@ -42,6 +42,15 @@
 	}
 }
 
+/* A variation's css cannot see the scrolled state, so a tall bar shrinks here. */
+.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-bar:not([style*="padding"]) {
+	padding-block: var(--wp--custom--header--stuck-padding, var(--wp--preset--spacing--30));
+}
+
+.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-clear:not([style*="padding"]) {
+	padding-block-start: var(--wp--custom--header--stuck-padding, var(--wp--preset--spacing--30));
+}
+
 .ext-site-header .wp-block-site-title:not(.has-link-color) a {
 	color: inherit;
 	text-decoration: none;

@@ -103,10 +103,13 @@
 	const update = () => {
 		queued = false;
 		const y = window.scrollY;
+		// The header group carries it too: a block style's css sees only its own block.
 		if (y > 16) {
 			part.classList.add('ext-is-scrolled');
+			header.classList.add('ext-is-scrolled');
 		} else if (y < 4) {
 			part.classList.remove('ext-is-scrolled');
+			header.classList.remove('ext-is-scrolled');
 		}
 		if (!autohide) {
 			return;

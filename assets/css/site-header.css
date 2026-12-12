@@ -33,24 +33,6 @@
 	transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-bar {
-	border-block-end-width: var(--wp--custom--header--stuck-edge-width, var(--wp--custom--border-width--1));
-	box-shadow: var(--wp--custom--header--stuck-shadow, none);
-
-	&:not(.has-background, .ext-brand) {
-		background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
-	}
-}
-
-/* A variation's css cannot see the scrolled state, so a tall bar shrinks here. */
-.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-bar:not([style*="padding"]) {
-	padding-block: var(--wp--custom--header--stuck-padding, var(--wp--preset--spacing--30));
-}
-
-.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-clear:not([style*="padding"]) {
-	padding-block-start: var(--wp--custom--header--stuck-padding, var(--wp--preset--spacing--30));
-}
-
 .ext-site-header .wp-block-site-title:not(.has-link-color) a {
 	color: inherit;
 	text-decoration: none;
@@ -141,7 +123,7 @@
 }
 
 .ext-is-scrolled .is-style-ext-preset--group--natural-1--header-box:not(.has-background) {
-	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+	background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
 }
 
 .ext-is-scrolled .ext-site-header__row.is-style-ext-preset--group--natural-1--header-box {
@@ -317,7 +299,7 @@
 
 .ext-is-scrolled .ext-site-header__row:has(> .is-style-ext-preset--group--natural-1--header-box) > .ext-site-header__brand:not(.is-style-ext-preset--group--natural-1--header-box, .has-background) {
 	border-color: var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
-	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+	background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
 	box-shadow: var(--wp--custom--shadow--raised, none);
 }
 
@@ -343,11 +325,8 @@
 		&:not(.has-background, .ext-brand) {
 			background-color: transparent;
 		}
-	}
 
-	@container style(--wp--custom--header--backdrop) and (not style(--wp--custom--header--backdrop: none)) {
-
-		& .wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay.is-style-ext-preset--group--natural-1--header-bar::before {
+		&::before {
 			background-color: transparent;
 			backdrop-filter: none;
 		}
@@ -362,7 +341,7 @@
 	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
 
 	&:not(.has-text-color, .ext-brand) {
-		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
+		color: var(--wp--custom--color--text-media-strong);
 	}
 
 	/* Only top-level links sit on the photo; boxes, dropdowns and the open menu keep page names. */
@@ -410,27 +389,6 @@
 :root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > .ext-supports-overlay-header:not(.wp-block-cover, :has(> .wp-block-cover.alignfull:first-child)):first-child {
 	border-block-start: var(--ext-site-header-h, var(--wp--preset--spacing--60)) solid transparent;
 	background-origin: border-box;
-}
-
-/* The blur sits on a ::before: on the bar it would trap the fixed phone menu. */
-@container style(--wp--custom--header--backdrop) and (not style(--wp--custom--header--backdrop: none)) {
-
-	:is(.is-style-ext-preset--group--natural-1--header-bar, .is-style-ext-preset--group--natural-1--header-box):not(.has-background, .ext-brand),
-	.ext-is-scrolled .ext-site-header__row:has(> .is-style-ext-preset--group--natural-1--header-box) > .ext-site-header__brand:not(.is-style-ext-preset--group--natural-1--header-box, .has-background) {
-		position: relative;
-		isolation: isolate;
-		background-color: transparent;
-
-		&::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-			z-index: -1;
-			border-radius: inherit;
-			background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
-			backdrop-filter: var(--wp--custom--header--backdrop, none);
-		}
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {

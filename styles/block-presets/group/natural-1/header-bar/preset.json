@@ -15,6 +15,6 @@
 				"bottom": "var(--wp--preset--spacing--30)"
 			}
 		},
-		"css": "& { border-block-end: 0 solid var(--wp--custom--color--stroke-weak); }"
+		"css": "& { border-block-end: 0 solid var(--wp--custom--color--stroke-weak); } &.ext-is-scrolled { border-block-end-width: var(--wp--custom--border-width--1); }"
 	}
 }

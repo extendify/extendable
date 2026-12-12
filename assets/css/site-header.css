@@ -37,34 +37,37 @@
 }
 
 .ext-site-header {
-	padding-block: var(--wp--custom--header--padding, var(--wp--preset--spacing--30));
-	border-block-end: var(--wp--custom--header--edge-width, 0) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
 	transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.ext-site-header:not(.has-background, .ext-brand) {
-	background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
+.is-style-ext-preset--group--natural-1--header-bar {
+	padding-block: var(--wp--custom--header--padding, var(--wp--preset--spacing--30));
+	border-block-end: var(--wp--custom--header--edge-width, 0) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
+
+	&:not(.has-background, .ext-brand) {
+		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
+	}
 }
 
-.ext-site-header:not(.has-text-color, .ext-brand) {
+:is(.is-style-ext-preset--group--natural-1--header-bar, .is-style-ext-preset--group--natural-1--header-clear):not(.has-text-color, .ext-brand) {
 	color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
 }
 
-.ext-is-scrolled > .ext-site-header {
+.ext-is-scrolled > .is-style-ext-preset--group--natural-1--header-bar {
 	border-block-end-width: var(--wp--custom--header--stuck-edge-width, var(--wp--custom--border-width--1));
 	box-shadow: var(--wp--custom--header--stuck-shadow, none);
+
+	&:not(.has-background, .ext-brand) {
+		background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
+	}
 }
 
-.ext-is-scrolled > .ext-site-header:not(.has-background, .ext-brand) {
-	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
-}
+.is-style-ext-preset--group--natural-1--header-clear {
+	padding-block: var(--wp--custom--header--padding, var(--wp--preset--spacing--30)) 0;
 
-.ext-site-header .wp-block-site-title {
-	font-weight: 400;
-}
-
-.ext-site-header .wp-block-site-title:not([class*="-font-size"]) {
-	font-size: var(--wp--preset--font-size--medium-large);
+	&:not(.has-background) {
+		background-color: transparent;
+	}
 }
 
 .ext-site-header .wp-block-site-title:not(.has-link-color) a {
@@ -82,7 +85,7 @@
 }
 
 /* Link shapes are for the row; the open phone menu stays a plain list. */
-.ext-site-header .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation-item__content:not(.is-menu-open *) {
 	padding-block: var(--wp--custom--nav-link--padding-block, var(--wp--preset--spacing--10));
 	padding-inline: var(--wp--custom--nav-link--padding-inline, 0);
 	border: var(--wp--custom--nav-link--border-width, 0) solid var(--wp--custom--nav-link--border-color, transparent);
@@ -94,41 +97,41 @@
 }
 
 /* Each guard lets a Navigation's own type setting win. */
-.ext-site-header .wp-block-navigation:not([class*="-font-size"], [style*="font-size"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not([class*="-font-size"], [style*="font-size"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	font-size: var(--wp--custom--nav-link--font-size, var(--wp--custom--text--label--font-size));
 }
 
-.ext-site-header .wp-block-navigation:not([style*="font-weight"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="font-weight"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	font-weight: var(--wp--custom--nav-link--font-weight, 400);
 }
 
-.ext-site-header .wp-block-navigation:not([style*="letter-spacing"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="letter-spacing"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	letter-spacing: var(--wp--custom--nav-link--letter-spacing, var(--wp--custom--tracking--normal));
 }
 
-.ext-site-header .wp-block-navigation:not([style*="text-transform"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not([style*="text-transform"]) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	text-transform: var(--wp--custom--nav-link--text-transform, none);
 }
 
-.ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *) {
 	color: var(--wp--custom--nav-link--rest-ink, currentColor);
 }
 
-.ext-site-header .current-menu-item > .wp-block-navigation-item__content:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu .current-menu-item > .wp-block-navigation-item__content:not(.is-menu-open *) {
 	text-decoration-line: var(--wp--custom--nav-link--current-decoration, underline);
 	background-color: var(--wp--custom--nav-link--hover-fill, transparent);
 }
 
-.ext-site-header .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
+.is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
 	text-decoration-line: var(--wp--custom--nav-link--hover-decoration, none);
 	background-color: var(--wp--custom--nav-link--hover-fill, transparent);
 }
 
-.ext-site-header .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
+.is-style-ext-preset--navigation--natural-1--header-menu:not(.has-text-color) .wp-block-navigation-item__content:not(.is-menu-open *):is(:hover, :focus-visible) {
 	color: var(--wp--custom--nav-link--hover-ink, var(--wp--custom--color--text-weak));
 }
 
-.ext-site-header .wp-block-navigation__container:not(.is-menu-open *) {
+.is-style-ext-preset--navigation--natural-1--header-menu .wp-block-navigation__container:not(.is-menu-open *) {
 	column-gap: var(--wp--custom--nav-link--gap, var(--wp--style--block-gap));
 
 	/* The word, not an unfilled link's hover pad, meets the page margin. */
@@ -149,7 +152,7 @@
 	}
 }
 
-.ext-site-header .is-vertical > .wp-block-navigation:last-child .wp-block-navigation__container:not(.is-menu-open *) {
+.ext-site-header .is-vertical > .is-style-ext-preset--navigation--natural-1--header-menu:last-child .wp-block-navigation__container:not(.is-menu-open *) {
 	margin-block-end: calc(-1 * var(--wp--custom--nav-link--padding-block, var(--wp--preset--spacing--10)));
 }
 
@@ -198,115 +201,11 @@
 	}
 }
 
-:root:has(
-		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
-		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
-	)
-	.wp-block-template-part:has(> .ext-site-header--over-hero) {
-	margin-block-end: calc(-1 * var(--ext-site-header-h, var(--wp--preset--spacing--60)));
-}
-
-:root:has(
-		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
-		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
-	)
-	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating) {
-	border-block-end-color: transparent;
-	box-shadow: none;
-
-	&:not(.has-background, .ext-brand) {
-		background-color: transparent;
-	}
-
-	&:not(.has-text-color, .ext-brand) {
-		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
-	}
-}
-
-:root:has(
-		.wp-block-post-content > .wp-block-cover.alignfull.is-light:first-child,
-		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull.is-light:first-child
-	)
-	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating):not(.has-text-color, .ext-brand) {
-	color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
-}
-
-:root:has(
-		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
-		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
-	)
-	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero :is(.ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box) {
-
-	&:not(.has-text-color, .ext-brand) {
-		color: var(--wp--custom--header--box-over-hero-ink, var(--wp--custom--header--ink, var(--wp--custom--color--text-strong)));
-	}
-
-	&:not(.has-border-color) {
-		border-color: var(--wp--custom--header--box-over-hero-edge-color, var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak)));
-	}
-}
-
-:root:has(
-		.wp-block-post-content > .wp-block-cover.alignfull.is-light:first-child,
-		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull.is-light:first-child
-	)
-	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero :is(.ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box) {
-
-	&:not(.has-text-color, .ext-brand) {
-		color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
-	}
-
-	&:not(.has-border-color) {
-		border-color: var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
-	}
-}
-
-.ext-site-header--floating,
-.ext-site-header--boxes {
-	padding-block-end: 0;
-	border-block-end: 0;
-
-	&:not(.has-background) {
-		background-color: transparent;
-	}
-}
-
-.ext-is-scrolled > :is(.ext-site-header--floating, .ext-site-header--boxes) {
-	border-block-end-width: 0;
-	box-shadow: none;
-
-	&:not(.has-background) {
-		background-color: transparent;
-	}
-}
-
-.ext-site-header--floating > .ext-site-header__bar {
-	padding-block: var(--wp--preset--spacing--10);
+.is-style-ext-preset--group--natural-1--header-box {
 	border: var(--wp--custom--header--box-edge-width, var(--wp--custom--header--edge-width, 0)) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
 	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
 	box-shadow: var(--wp--custom--shadow--raised, none);
-
-	&:not(.has-background) {
-		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
-	}
-}
-
-.ext-is-scrolled > .ext-site-header--floating > .ext-site-header__bar {
-	box-shadow: var(--wp--custom--shadow--overlay, none);
-
-	&:not(.has-background) {
-		background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
-	}
-}
-
-.ext-site-header--boxes .wp-block-site-title:not([class*="-font-size"]) {
-	font-size: var(--wp--preset--font-size--medium-plus);
-}
-
-.ext-site-header__box {
-	border: var(--wp--custom--header--box-edge-width, var(--wp--custom--header--edge-width, 0)) solid var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
-	border-radius: var(--wp--custom--header--box-radius, var(--wp--custom--radius--chip));
-	box-shadow: var(--wp--custom--shadow--raised, none);
+	transition: background-color 0.25s ease, box-shadow 0.25s ease;
 
 	&:not(.has-background) {
 		background-color: var(--wp--custom--header--fill, var(--wp--custom--color--background-base));
@@ -325,30 +224,34 @@
 	}
 }
 
-.ext-is-scrolled .ext-site-header__box:not(.has-background) {
+.ext-is-scrolled .is-style-ext-preset--group--natural-1--header-box:not(.has-background) {
 	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
 }
 
-.ext-site-header--boxes:not(.ext-site-header--tray) > .ext-site-header__row {
+.ext-is-scrolled .ext-site-header__row.is-style-ext-preset--group--natural-1--header-box {
+	box-shadow: var(--wp--custom--shadow--overlay, none);
+}
+
+.ext-site-header__row:not(.is-style-ext-preset--group--natural-1--header-box, .is-layout-grid):has(> .is-style-ext-preset--group--natural-1--header-box) {
 	align-items: stretch;
 }
 
-/* The menu box shrinks first, so the name and button never wrap. */
+/* The menu cell shrinks first, so the name and button never wrap. */
 @media (min-width: 600px) {
 
-	.ext-site-header__row > :not(:has(.wp-block-navigation)) {
+	.ext-site-header__row > :not(.ext-site-header__menu) {
 		flex-shrink: 0;
 	}
 }
 
-/* A later sibling box with its own stacking context would cover the open menu. */
-.ext-site-header__box:has(.is-menu-open) {
+/* A later sibling cell with its own stacking context would cover the open menu. */
+.ext-site-header__menu:has(.is-menu-open) {
 	position: relative;
 	z-index: 1;
 }
 
-.ext-site-header--boxes .ext-site-header__logo {
-	display: flex;
+/* A name left unboxed beside boxes gets a box only once the page slides under it. */
+.ext-site-header__row:has(> .is-style-ext-preset--group--natural-1--header-box) > .ext-site-header__brand:not(.is-style-ext-preset--group--natural-1--header-box) {
 	align-items: center;
 	margin-inline-start: calc(-1 * var(--wp--preset--spacing--20));
 	border: var(--wp--custom--header--edge-width, 0) solid transparent;
@@ -356,35 +259,80 @@
 	transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.ext-is-scrolled > .ext-site-header--boxes .ext-site-header__logo:not(.has-background) {
+.ext-is-scrolled .ext-site-header__row:has(> .is-style-ext-preset--group--natural-1--header-box) > .ext-site-header__brand:not(.is-style-ext-preset--group--natural-1--header-box, .has-background) {
 	border-color: var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
 	background-color: var(--wp--custom--header--stuck-fill, var(--wp--custom--color--background-base));
 	box-shadow: var(--wp--custom--shadow--raised, none);
 }
 
-/* Equal outer columns keep the tray on the centre line, whatever the name's length. */
-.ext-site-header--tray > .ext-site-header__row {
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
-	align-items: center;
+:root:has(
+		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
+		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
+	)
+	.wp-block-template-part:has(> .ext-site-header--over-hero) {
+	margin-block-end: calc(-1 * var(--ext-site-header-h, var(--wp--preset--spacing--60)));
+}
 
-	& > .wp-block-buttons {
-		justify-self: end;
+:root:has(
+		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
+		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
+	)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero {
+	border-block-end-color: transparent;
+	box-shadow: none;
+
+	&:not(.has-background, .ext-brand) {
+		background-color: transparent;
+	}
+
+	&:not(.has-text-color, .ext-brand) {
+		color: var(--wp--custom--header--over-hero-ink, var(--wp--custom--color--text-media-strong));
 	}
 }
 
-@media (max-width: 480px) {
+:root:has(
+		.wp-block-post-content > .wp-block-cover.alignfull.is-light:first-child,
+		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull.is-light:first-child
+	)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.has-text-color, .ext-brand) {
+	color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
+}
 
-	.ext-site-header--tray > .ext-site-header__row {
-		grid-template-columns: 1fr auto;
+:root:has(
+		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
+		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
+	)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero .is-style-ext-preset--group--natural-1--header-box {
+
+	&:not(.has-text-color, .ext-brand) {
+		color: var(--wp--custom--header--box-over-hero-ink, var(--wp--custom--header--ink, var(--wp--custom--color--text-strong)));
+	}
+
+	&:not(.has-border-color) {
+		border-color: var(--wp--custom--header--box-over-hero-edge-color, var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak)));
+	}
+}
+
+:root:has(
+		.wp-block-post-content > .wp-block-cover.alignfull.is-light:first-child,
+		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull.is-light:first-child
+	)
+	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero .is-style-ext-preset--group--natural-1--header-box {
+
+	&:not(.has-text-color, .ext-brand) {
+		color: var(--wp--custom--header--ink, var(--wp--custom--color--text-strong));
+	}
+
+	&:not(.has-border-color) {
+		border-color: var(--wp--custom--header--edge-color, var(--wp--custom--color--stroke-weak));
 	}
 }
 
 /* The blur sits on a ::before: on the bar it would trap the fixed phone menu. */
 @container style(--wp--custom--header--backdrop) and (not style(--wp--custom--header--backdrop: none)) {
 
-	:is(.ext-site-header:not(.ext-site-header--floating, .ext-site-header--boxes), .ext-site-header--floating > .ext-site-header__bar, .ext-is-scrolled > .ext-site-header--floating > .ext-site-header__bar, .ext-site-header__box):not(.has-background, .ext-brand),
-	.ext-is-scrolled > .ext-site-header--boxes .ext-site-header__logo:not(.has-background) {
+	:is(.is-style-ext-preset--group--natural-1--header-bar, .is-style-ext-preset--group--natural-1--header-box):not(.has-background, .ext-brand),
+	.ext-is-scrolled .ext-site-header__row:has(> .is-style-ext-preset--group--natural-1--header-box) > .ext-site-header__brand:not(.is-style-ext-preset--group--natural-1--header-box, .has-background) {
 		position: relative;
 		isolation: isolate;
 		background-color: transparent;
@@ -404,7 +352,7 @@
 		.wp-block-post-content > .wp-block-cover.alignfull:first-child,
 		.wp-block-post-content > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
 	)
-		.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero:not(.ext-site-header--floating, .ext-site-header--boxes)::before {
+		.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--over-hero.is-style-ext-preset--group--natural-1--header-bar::before {
 		background-color: transparent;
 		backdrop-filter: none;
 	}
@@ -415,7 +363,8 @@
 	.wp-block-template-part:has(> .ext-site-header),
 	.ext-site-header,
 	.ext-site-header .wp-block-navigation-item__content,
-	.ext-site-header__logo {
+	.ext-site-header__brand,
+	.is-style-ext-preset--group--natural-1--header-box {
 		transition: none;
 	}
 }

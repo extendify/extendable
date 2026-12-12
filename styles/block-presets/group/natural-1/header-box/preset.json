@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header box",
+	"slug": "ext-preset--group--natural-1--header-box",
+	"blockTypes": ["core/group"],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--custom--radius--chip)"
+		},
+		"color": {
+			"background": "var(--wp--custom--color--background-base)",
+			"text": "var(--wp--custom--color--text-strong)"
+		},
+		"shadow": "var(--wp--custom--shadow--raised)",
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--preset--spacing--10)",
+				"right": "var(--wp--preset--spacing--20)",
+				"bottom": "var(--wp--preset--spacing--10)",
+				"left": "var(--wp--preset--spacing--20)"
+			}
+		}
+	}
+}

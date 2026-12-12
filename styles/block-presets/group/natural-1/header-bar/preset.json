@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header bar",
+	"slug": "ext-preset--group--natural-1--header-bar",
+	"blockTypes": ["core/group"],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--color--background-base)",
+			"text": "var(--wp--custom--color--text-strong)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--preset--spacing--30)",
+				"bottom": "var(--wp--preset--spacing--30)"
+			}
+		}
+	}
+}

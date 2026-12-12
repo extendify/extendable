@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header menu",
+	"slug": "ext-preset--navigation--natural-1--header-menu",
+	"blockTypes": ["core/navigation"],
+	"styles": {
+		"typography": {
+			"fontWeight": "400",
+			"letterSpacing": "var(--wp--custom--tracking--normal)",
+			"textTransform": "none"
+		}
+	}
+}

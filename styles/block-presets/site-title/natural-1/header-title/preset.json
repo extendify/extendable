@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header title",
+	"slug": "ext-preset--site-title--natural-1--header-title",
+	"blockTypes": ["core/site-title"],
+	"styles": {
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--medium-large)"
+		}
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header strip",
+	"slug": "ext-preset--group--natural-1--header-strip",
+	"blockTypes": ["core/group"],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--color--fill-brand-strong)",
+			"text": "var(--wp--custom--color--text-on-brand)"
+		}
+	}
+}

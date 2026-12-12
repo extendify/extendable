@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Header logo",
+	"slug": "ext-preset--site-logo--natural-1--header-logo",
+	"blockTypes": ["core/site-logo"],
+	"styles": {
+		"css": ""
+	}
+}

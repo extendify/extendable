@@ -291,8 +291,11 @@
 			background-color: transparent;
 		}
 
-		&::before {
+		&::before,
+		&::after {
+			border-color: transparent;
 			background-color: transparent;
+			box-shadow: none;
 			backdrop-filter: none;
 		}
 	}

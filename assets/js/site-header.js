@@ -24,6 +24,13 @@
 
 	const row = header.querySelector('.ext-site-header__row');
 	const narrow = window.matchMedia('(max-width: 1023px)');
+	const nav = header.querySelector('.wp-block-navigation');
+	// A look's menu-button link style keeps the menu folded at every width.
+	const asksButton = () =>
+		nav &&
+		getComputedStyle(nav)
+			.getPropertyValue('--wp--custom--nav-link--menu')
+			.trim() === 'button';
 	let needed;
 	const widthNeeded = () => {
 		const cells = [...row.children];
@@ -66,6 +73,10 @@
 	};
 	// Unfolds only once the row is as wide as it needed, so the menu never flickers.
 	const fit = () => {
+		if (asksButton()) {
+			header.classList.add('ext-site-header--folded');
+			return;
+		}
 		const folded = header.classList.contains('ext-site-header--folded');
 		if (narrow.matches) {
 			needed = undefined;

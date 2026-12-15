@@ -259,8 +259,14 @@ function extendable_add_duotone_to_extendify_demo_site_logo( array $parsed_block
 	}
 
 	$logo_url = $parsed_block['attrs']['url'] ?? '';
+	$style    = $parsed_block['attrs']['style'] ?? array();
 
-	if ( '' === $logo_url ) {
+	// Saved attributes are author input; a wrong type would fatal the page.
+	if ( ! is_array( $style ) || ! is_array( $style['color'] ?? array() ) ) {
+		return $parsed_block;
+	}
+
+	if ( ! is_string( $logo_url ) || '' === $logo_url ) {
 		$logo_id  = (int) get_theme_mod( 'custom_logo' );
 		$logo_url = $logo_id ? wp_get_attachment_url( $logo_id ) : '';
 	}
@@ -362,7 +368,8 @@ add_action( 'wp_enqueue_scripts', 'extendable_enqueue_header_scripts' );
  * @return string The block's HTML, unchanged.
  */
 function extendable_enqueue_site_header_script( $block_content, $block ) {
-	if ( ! in_array( 'ext-site-header', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! is_string( $class_name ) || ! in_array( 'ext-site-header', explode( ' ', $class_name ), true ) ) {
 		return $block_content;
 	}
 	wp_enqueue_script(
@@ -527,7 +534,11 @@ function extendable_cross_sells_use_shop_card( array $parsed_block ): array {
 		}
 	}
 
-	$attrs                                 = $parsed_block['attrs'];
+	$attrs = $parsed_block['attrs'];
+	$style = $attrs['style'] ?? array();
+	if ( ! is_array( $style ) || ! is_array( $style['spacing'] ?? array() ) ) {
+		return $parsed_block;
+	}
 	$attrs['style']['spacing']['blockGap'] = 'var:preset|spacing|30';
 
 	$markup = sprintf(

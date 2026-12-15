@@ -6,7 +6,7 @@
 	"blockTypes": ["core/site-title"],
 	"styles": {
 		"typography": {
-			"fontSize": "var(--wp--preset--font-size--medium-large)"
+			"fontSize": "var(--wp--preset--font-size--medium)"
 		}
 	}
 }

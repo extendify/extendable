@@ -252,6 +252,26 @@
 	}
 }
 
+/* Set here because a variation's :where() loses to core's 120px default width. */
+.ext-site-header .wp-block-site-logo.is-default-size img {
+	width: auto;
+	height: var(--wp--custom--header--logo-height, calc(var(--wp--preset--font-size--medium-large) * var(--wp--custom--typography--line-height--tiny, 1.15)));
+
+	/* The theme's 40px floor on generated logos would pad a short one with empty space. */
+	min-width: 0;
+
+	/* A narrow cell's max-width: 100% would otherwise squash a wide logo. */
+	object-fit: contain;
+}
+
+/* The title takes its phone size at this width. */
+@media (width <= 480px) {
+
+	.ext-site-header .wp-block-site-logo.is-default-size img {
+		height: var(--wp--custom--header--logo-height-phone, calc(var(--wp--preset--font-size--medium) * var(--wp--custom--typography--line-height--tiny, 1.15)));
+	}
+}
+
 @media (max-width: 599px) {
 
 	.ext-site-header .ext-nav-extras {
@@ -292,9 +312,13 @@
 			background-color: transparent;
 		}
 
-		&::before {
-			background-color: transparent;
-			backdrop-filter: none;
+		/* A glass bar keeps its frost over the photo; every other surface rests clear. */
+		@container not style(--wp--custom--header--surface: glass) {
+
+			&::before {
+				background-color: transparent;
+				backdrop-filter: none;
+			}
 		}
 	}
 }
@@ -326,8 +350,8 @@
 		color: inherit;
 	}
 
-	/* A floating header's box keeps the page's names over the photo. */
-	@container not style(--wp--custom--header--edge: floating) {
+	/* A floating box or a glass frost keeps the page's names over the photo. */
+	@container not (style(--wp--custom--header--edge: floating) or style(--wp--custom--header--surface: glass)) {
 
 		/* The cover's own names; dropdowns and the open menu sit off the photo and keep page names. */
 		&:not(.has-background, .ext-brand) :is(.ext-site-header__brand, .ext-nav-extras, .ext-site-header__menu > :not(.wp-block-navigation)),
@@ -345,6 +369,7 @@
 			--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
 			--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak);
 			--wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover);
+			--wp--custom--color--background-raised: var(--wp--custom--color--overlay-media);
 			--wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong);
 			--wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media);
 			--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover);
@@ -360,6 +385,11 @@
 			color: currentcolor;
 		}
 
+		/* Only generated logos are one colour on transparency; an uploaded one would turn into a white slab. */
+		& .wp-block-site-logo:has(img:is([src*="extendify-demo-"], [src*="ext-custom-logo-"])) {
+			filter: brightness(0) invert(1);
+		}
+
 		/* dark-overlay.css gives a light palette's cover the inverse twins instead of the media names. */
 		@container style(--wp--custom--color-scheme: light) {
 
@@ -370,6 +400,7 @@
 
 			&:not(.has-background, .ext-brand) :is(.ext-site-header__brand, .ext-nav-extras, .ext-site-header__menu > :not(.wp-block-navigation)),
 			&:not(.has-background, .ext-brand) .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item > .wp-block-navigation-item__content {
+				--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
 				--wp--custom--color--fill-brand-weak: var(--wp--custom--color--inverse-fill-brand-weak);
 				--wp--custom--color--fill-neutral-active: var(--wp--custom--color--inverse-fill-neutral-active);
 				--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);

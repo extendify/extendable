@@ -1643,13 +1643,6 @@
 								"fontSize": "var(--wp--preset--font-size--medium)"
 							}
 						}
-					},
-					"ext-preset--site-title--natural-1--header-title-large": {
-						"@mobile": {
-							"typography": {
-								"fontSize": "var(--wp--preset--font-size--medium-large)"
-							}
-						}
 					}
 				}
 			},

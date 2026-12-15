@@ -431,14 +431,6 @@
 				--wp--custom--color--text-warning: var(--wp--custom--color--inverse-text-warning);
 				--wp--custom--color--text-weak: var(--wp--custom--color--inverse-text-weak);
 				--wp--custom--color--text-weaker: var(--wp--custom--color--inverse-text-weaker);
-				--wp--custom--elements--button--color--background: var(--wp--custom--color--inverse-fill-brand-strong);
-				--wp--custom--elements--button--color--text: var(--wp--custom--color--inverse-text-on-brand);
-				--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--inverse-fill-brand-strong-hover);
-				--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--inverse-text-on-brand);
-				--wp--custom--elements--button--active--color--background: var(--wp--custom--color--inverse-fill-brand-strong-active);
-				--wp--custom--elements--button--active--color--text: var(--wp--custom--color--inverse-text-on-brand);
-				--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--inverse-fill-brand-strong);
-				--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--inverse-text-on-brand);
 			}
 
 			& .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item {

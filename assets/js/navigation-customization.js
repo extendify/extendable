@@ -25,10 +25,19 @@
 		const wrapper = document.createElement('div');
 		wrapper.className =
 			'site-logo-title wp-block-site-logo cloned-for-mobile';
-		wrapper.innerHTML = `
-            ${logoUrl ? `<img src="${logoUrl}" alt="Site Logo" class="mobile-logo" />` : ''}
-            ${hasSiteTitle ? `<span class="site-title">${siteTitle || ''}</span>` : ''}
-        `;
+		if (logoUrl) {
+			const logo = document.createElement('img');
+			logo.src = logoUrl;
+			logo.alt = 'Site Logo';
+			logo.className = 'mobile-logo';
+			wrapper.append(logo);
+		}
+		if (hasSiteTitle) {
+			const title = document.createElement('span');
+			title.className = 'site-title';
+			title.textContent = siteTitle || '';
+			wrapper.append(title);
+		}
 		container.prepend(wrapper);
 	}
 

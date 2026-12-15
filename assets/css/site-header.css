@@ -252,10 +252,10 @@
 	}
 }
 
-/* Set here because a variation's :where() loses to core's 120px default width. */
+/* Set here because a variation's :where() loses to core's 120px default width; never under 32px. */
 .ext-site-header .wp-block-site-logo.is-default-size img {
 	width: auto;
-	height: var(--wp--custom--header--logo-height, calc(var(--wp--preset--font-size--medium) * var(--wp--custom--typography--line-height--tiny, 1.15)));
+	height: max(2rem, var(--wp--custom--header--logo-height, calc(var(--wp--preset--font-size--medium) * var(--wp--custom--typography--line-height--tiny, 1.15))));
 
 	/* The theme's 40px floor on generated logos would pad a short one with empty space. */
 	min-width: 0;
@@ -268,7 +268,7 @@
 @media (width <= 480px) {
 
 	.ext-site-header .wp-block-site-logo.is-default-size img {
-		height: var(--wp--custom--header--logo-height-phone, calc(var(--wp--preset--font-size--medium) * var(--wp--custom--typography--line-height--tiny, 1.15)));
+		height: max(2rem, var(--wp--custom--header--logo-height-phone, calc(var(--wp--preset--font-size--medium) * var(--wp--custom--typography--line-height--tiny, 1.15))));
 	}
 }
 

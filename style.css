@@ -179,8 +179,9 @@ html:root {
 	accent-color: var(--wp--custom--color--stroke-brand);
 }
 
+/* The classic editor loads no global styles; without a fallback its selection is transparent. */
 :where(*)::selection {
-	background-color: var(--wp--custom--color--highlight);
+	background-color: var(--wp--custom--color--highlight, Highlight);
 }
 
 /* Border-box, or native padding and border land a 44px height on 48–50px. A textarea grows

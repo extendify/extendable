@@ -6,6 +6,7 @@
 .ext-inverse {
 	--wp--custom--color--background-base: var(--wp--custom--color--inverse-background-base);
 	--wp--custom--color--background-overlay: var(--wp--custom--color--inverse-background-overlay);
+	--wp--custom--color--background-panel: var(--wp--custom--color--inverse-background-panel);
 	--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
 	--wp--custom--color--background-sunken: var(--wp--custom--color--inverse-background-sunken);
 	--wp--custom--color--background-sunken-stroke-strong: var(--wp--custom--color--inverse-background-sunken-stroke-strong);
@@ -53,6 +54,8 @@
 	--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);
 	--wp--custom--color--fill-neutral-strong: var(--wp--custom--color--inverse-fill-neutral-strong);
 	--wp--custom--color--fill-strong: var(--wp--custom--color--inverse-fill-strong);
+	--wp--custom--color--fill-strong-active: var(--wp--custom--color--inverse-fill-strong-active);
+	--wp--custom--color--fill-strong-hover: var(--wp--custom--color--inverse-fill-strong-hover);
 	--wp--custom--color--fill-success-strong: var(--wp--custom--color--inverse-fill-success-strong);
 	--wp--custom--color--fill-success-weak: var(--wp--custom--color--inverse-fill-success-weak);
 	--wp--custom--color--fill-warning-strong: var(--wp--custom--color--inverse-fill-warning-strong);
@@ -69,6 +72,7 @@
 	--wp--custom--color--neutral-950: var(--wp--custom--color--inverse-neutral-950);
 	--wp--custom--color--overlay-media: var(--wp--custom--color--inverse-overlay-media);
 	--wp--custom--color--overlay-scrim: var(--wp--custom--color--inverse-overlay-scrim);
+	--wp--custom--color--rating: var(--wp--custom--color--inverse-rating);
 	--wp--custom--color--stroke-brand: var(--wp--custom--color--inverse-stroke-brand);
 	--wp--custom--color--stroke-brand-weak: var(--wp--custom--color--inverse-stroke-brand-weak);
 	--wp--custom--color--stroke-error: var(--wp--custom--color--inverse-stroke-error);
@@ -81,6 +85,7 @@
 	--wp--custom--color--stroke-success-weak: var(--wp--custom--color--inverse-stroke-success-weak);
 	--wp--custom--color--stroke-warning-weak: var(--wp--custom--color--inverse-stroke-warning-weak);
 	--wp--custom--color--stroke-weak: var(--wp--custom--color--inverse-stroke-weak);
+	--wp--custom--color--stroke-weaker: var(--wp--custom--color--inverse-stroke-weaker);
 	--wp--custom--color--text-brand: var(--wp--custom--color--inverse-text-brand);
 	--wp--custom--color--text-brand-strong: var(--wp--custom--color--inverse-text-brand-strong);
 	--wp--custom--color--text-disabled: var(--wp--custom--color--inverse-text-disabled);

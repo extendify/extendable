@@ -48,6 +48,40 @@ Extendable therefore is also distributed under the terms of the GNU GPL.
 	}
 }
 
+figure.wp-block-image[class*="--gallery-1"] figcaption.wp-element-caption,
+.wp-block-gallery.has-nested-images figure.wp-block-image[class*="--gallery-1"] figcaption.wp-element-caption {
+	position: static;
+	max-height: none;
+	overflow: visible;
+	margin: 0;
+	padding: var(--wp--preset--spacing--20) 0 0;
+	background: none;
+	text-shadow: none;
+	font-size: var(--wp--custom--text--text-small--font-size);
+	line-height: var(--wp--custom--text--text-small--line-height);
+}
+
+figure.wp-block-image[class*="--gallery-1"] figcaption.wp-element-caption:not([class*="has-text-align-"]) {
+	text-align: start;
+}
+
+figure.wp-block-image[class*="--gallery-1"] figcaption.wp-element-caption:not(.has-text-color) {
+	color: var(--wp--custom--color--text-weak);
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image[class*="--gallery-1"]:has(figcaption)::before {
+	content: none;
+}
+
+figure.wp-block-image[class*="--gallery-1"] figcaption.wp-element-caption strong {
+	color: var(--wp--custom--color--text-strong);
+	font-weight: 500;
+}
+
+.is-layout-grid.ext-grid > :nth-child(even) {
+	margin-block-start: var(--ext-stagger, 0);
+}
+
 /* design-extras:end */
 
 /* retired-names:start */

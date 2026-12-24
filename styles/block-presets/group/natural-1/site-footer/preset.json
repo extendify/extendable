@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Site footer",
+	"slug": "ext-preset--group--natural-1--site-footer",
+	"blockTypes": ["core/group"],
+	"styles": {
+		"css": "&:not(.ext-inverse, .has-background) { background-color: var(--wp--custom--color--background-sunken); }"
+	}
+}

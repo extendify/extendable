@@ -124,6 +124,11 @@
 	}
 }
 
+/* Empty extras would still take the gap and push the last link off the page margin. */
+.ext-site-header .ext-nav-extras:not(:has(a, button, input, svg, img)) {
+	display: none;
+}
+
 /* The menu cell shrinks first, so the name and button never wrap. */
 @media (min-width: 600px) {
 
@@ -218,6 +223,15 @@
 			flex: 0 0 auto;
 			justify-content: flex-end;
 		}
+
+		/* The first menu's button opens every link, so the second menu goes. */
+		& > .ext-site-header__menu--end {
+			order: 1;
+
+			& > .wp-block-navigation {
+				display: none;
+			}
+		}
 	}
 }
 
@@ -250,6 +264,14 @@
 		flex: 0 0 auto;
 		justify-content: flex-end;
 	}
+
+	& > .ext-site-header__menu--end {
+		order: 1;
+
+		& > .wp-block-navigation {
+			display: none;
+		}
+	}
 }
 
 /* Set here because a variation's :where() loses to core's 120px default width; never under 32px. */
@@ -262,6 +284,9 @@
 
 	/* A narrow cell's max-width: 100% would otherwise squash a wide logo. */
 	object-fit: contain;
+
+	/* A wide wordmark at the full height would outweigh a square logo. */
+	max-width: 10rem;
 }
 
 /* The title takes its phone size at this width. */
@@ -289,174 +314,419 @@
 	z-index: 1;
 }
 
-:root:has(
-		:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .wp-block-cover.alignfull):first-child,
-		:is(main, main > .wp-block-post-content:first-child) > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
-	) {
+/* A header kept off the opening cover skips every over-the-photo rule. */
+@container not style(--wp--custom--header--cover: above) {
 
-	& .wp-block-template-part:has(> .ext-site-header--overlay) {
-		margin-block-end: calc(-1 * var(--ext-site-header-h, var(--wp--preset--spacing--60)));
-	}
+	:root:has(
+			:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .wp-block-cover.alignfull):first-child,
+			:is(main, main > .wp-block-post-content:first-child) > .ext-section.alignfull:first-child > .wp-block-cover.alignfull:first-child
+		) {
 
-	& .wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
-
-		&:not(.has-border-color) {
-			border-block-end-color: transparent;
+		& .wp-block-template-part:has(> .ext-site-header--overlay) {
+			margin-block-end: calc(-1 * var(--ext-site-header-h, var(--wp--preset--spacing--60)));
 		}
 
-		&:not([style*="shadow"]) {
-			box-shadow: none;
-		}
+		& .wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
 
-		&:not(.has-background, .ext-brand) {
-			background-color: transparent;
-		}
+			&:not(.has-border-color) {
+				border-block-end-color: transparent;
+			}
 
-		/* A glass bar keeps its frost over the photo; every other surface rests clear. */
-		@container not style(--wp--custom--header--surface: glass) {
+			&:not([style*="shadow"]) {
+				box-shadow: none;
+			}
 
-			&::before {
+			&:not(.has-background, .ext-brand) {
 				background-color: transparent;
-				backdrop-filter: none;
+			}
+
+			/* A glass bar keeps its frost over the photo; every other surface rests clear. */
+			@container not style(--wp--custom--header--surface: glass) {
+
+				&::before {
+					background-color: transparent;
+					backdrop-filter: none;
+				}
 			}
 		}
 	}
-}
 
-/* A tagged plain band may be light, so media ink waits for a dark cover. */
-:root:has(
-		:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .alignfull).wp-block-cover:not(.is-light):first-child,
-		:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .ext-section.alignfull):first-child > .wp-block-cover.alignfull:not(.is-light):first-child
-	)
-	.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
+	/* A tagged plain band may be light, so media ink waits for a dark cover. */
+	:root:has(
+			:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .alignfull).wp-block-cover:not(.is-light):first-child,
+			:is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .ext-section.alignfull):first-child > .wp-block-cover.alignfull:not(.is-light):first-child
+		)
+		.wp-block-template-part:not(.ext-is-scrolled) > .ext-site-header--overlay {
 
-	&:not(.has-text-color, .ext-brand) {
-		color: var(--wp--custom--color--text-media-strong);
-	}
-
-	& .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item {
-
-		/* Painted, not re-pointed, so the dropdown inside keeps the page's edge. */
-		& + .wp-block-navigation-item {
-			border-inline-start-color: var(--wp--custom--color--stroke-media-weak);
+		&:not(.has-text-color, .ext-brand) {
+			color: var(--wp--custom--color--text-media-strong);
 		}
 
-		& > .wp-block-navigation-item__content {
-			--wp--custom--color--background-base: var(--wp--custom--color--fill-media-weak);
-		}
-	}
-
-	& .ext-nav-extras p:not(.has-text-color) a:not(.has-link-color, .has-text-color, .wp-block-button__link) {
-		color: inherit;
-	}
-
-	/* A floating box or a glass frost keeps the page's names over the photo. */
-	@container not (style(--wp--custom--header--edge: floating) or style(--wp--custom--header--surface: glass)) {
-
-		/* The cover's own names; dropdowns and the open menu sit off the photo and keep page names. */
-		&:not(.has-background, .ext-brand) :is(.ext-site-header__brand, .ext-nav-extras, .ext-site-header__menu > :not(.wp-block-navigation)),
-		&:not(.has-background, .ext-brand) .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item > .wp-block-navigation-item__content {
-			--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);
-			--wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak);
-			--wp--custom--color--text-brand: var(--wp--custom--color--text-media-strong);
-			--wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong);
-			--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
-			--wp--custom--color--stroke-focus: var(--wp--custom--color--text-media-strong);
-			--wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak);
-			--wp--custom--color--fill-brand-weak: var(--wp--custom--color--fill-media-weak);
-			--wp--custom--color--text-brand-strong: var(--wp--custom--color--text-media-strong);
-			--wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover);
-			--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
-			--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak);
-			--wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover);
-			--wp--custom--color--background-raised: var(--wp--custom--color--overlay-media);
-			--wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong);
-			--wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media);
-			--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover);
-			--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--text-on-media);
-			--wp--custom--elements--button--active--color--background: var(--wp--custom--color--fill-media-strong-active);
-			--wp--custom--elements--button--active--color--text: var(--wp--custom--color--text-on-media);
-			--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--fill-media-strong);
-			--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--text-on-media);
-		}
-
-		/* Service colours would clash with the light ink on the photo. */
-		& .wp-block-social-links:not(.has-icon-color) .wp-social-link {
-			color: currentcolor;
-		}
-
-		/* Only generated logos are one colour on transparency; an uploaded one would turn into a white slab. */
-		& .wp-block-site-logo:has(img:is([src*="extendify-demo-"], [src*="ext-custom-logo-"])) {
-			filter: brightness(0) invert(1);
-		}
-
-		/* dark-overlay.css gives a light palette's cover the inverse twins instead of the media names. */
-		@container style(--wp--custom--color-scheme: light) {
-
-			/* A container query can't read the bar's own mark, so the ink sits on the row. */
-			&:not(.has-text-color, .ext-brand) > .ext-site-header__row:not(.has-text-color) {
-				color: var(--wp--custom--color--inverse-text-strong);
-			}
-
-			&:not(.has-background, .ext-brand) :is(.ext-site-header__brand, .ext-nav-extras, .ext-site-header__menu > :not(.wp-block-navigation)),
-			&:not(.has-background, .ext-brand) .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item > .wp-block-navigation-item__content {
-				--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
-				--wp--custom--color--fill-brand-weak: var(--wp--custom--color--inverse-fill-brand-weak);
-				--wp--custom--color--fill-neutral-active: var(--wp--custom--color--inverse-fill-neutral-active);
-				--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);
-				--wp--custom--color--fill-weak: var(--wp--custom--color--inverse-fill-weak);
-				--wp--custom--color--fill-weak-active: var(--wp--custom--color--inverse-fill-weak-active);
-				--wp--custom--color--fill-weak-hover: var(--wp--custom--color--inverse-fill-weak-hover);
-				--wp--custom--color--icon-default: var(--wp--custom--color--inverse-icon-default);
-				--wp--custom--color--icon-ink: var(--wp--custom--color--inverse-icon-ink);
-				--wp--custom--color--icon-surface: var(--wp--custom--color--inverse-icon-surface);
-				--wp--custom--color--stroke-focus: var(--wp--custom--color--inverse-stroke-focus);
-				--wp--custom--color--stroke-strong: var(--wp--custom--color--inverse-stroke-strong);
-				--wp--custom--color--stroke-weak: var(--wp--custom--color--inverse-stroke-weak);
-				--wp--custom--color--text-brand: var(--wp--custom--color--inverse-text-brand);
-				--wp--custom--color--text-brand-strong: var(--wp--custom--color--inverse-text-brand-strong);
-				--wp--custom--color--text-disabled: var(--wp--custom--color--inverse-text-disabled);
-				--wp--custom--color--text-error: var(--wp--custom--color--inverse-text-error);
-				--wp--custom--color--text-info: var(--wp--custom--color--inverse-text-info);
-				--wp--custom--color--text-inverse-strong: var(--wp--custom--color--inverse-text-inverse-strong);
-				--wp--custom--color--text-media-strong: var(--wp--custom--color--inverse-text-media-strong);
-				--wp--custom--color--text-media-weak: var(--wp--custom--color--inverse-text-media-weak);
-				--wp--custom--color--text-on-brand: var(--wp--custom--color--inverse-text-on-brand);
-				--wp--custom--color--text-on-media: var(--wp--custom--color--inverse-text-on-media);
-				--wp--custom--color--text-on-neutral: var(--wp--custom--color--inverse-text-on-neutral);
-				--wp--custom--color--text-on-status: var(--wp--custom--color--inverse-text-on-status);
-				--wp--custom--color--text-on-warning: var(--wp--custom--color--inverse-text-on-warning);
-				--wp--custom--color--text-strong: var(--wp--custom--color--inverse-text-strong);
-				--wp--custom--color--text-success: var(--wp--custom--color--inverse-text-success);
-				--wp--custom--color--text-warning: var(--wp--custom--color--inverse-text-warning);
-				--wp--custom--color--text-weak: var(--wp--custom--color--inverse-text-weak);
-				--wp--custom--color--text-weaker: var(--wp--custom--color--inverse-text-weaker);
-			}
+		/* A menu box on its own ground keeps its own names over the photo. */
+		@container (not style(--wp--custom--header--box-menu: on)) or style(--wp--custom--header--box-ground: soft) {
 
 			& .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item {
 
+				/* Painted, not re-pointed, so the dropdown inside keeps the page's edge. */
 				& + .wp-block-navigation-item {
-					border-inline-start-color: var(--wp--custom--color--inverse-stroke-weak);
+					border-inline-start-color: var(--wp--custom--color--stroke-media-weak);
 				}
 
 				& > .wp-block-navigation-item__content {
-					--wp--custom--color--background-base: var(--wp--custom--color--inverse-fill-weak);
+					--wp--custom--color--background-base: var(--wp--custom--color--fill-media-weak);
+				}
+			}
+		}
+
+		& .ext-nav-extras p:not(.has-text-color) a:not(.has-link-color, .has-text-color, .wp-block-button__link) {
+			color: inherit;
+		}
+
+		/* A floating box or a glass frost keeps the page's names over the photo. */
+		@container not (style(--wp--custom--header--bar: floating) or style(--wp--custom--header--surface: glass)) {
+
+			/* The cover's own names reach a loose cell or a soft box; dropdowns and the open menu sit off the photo. */
+			@container (not style(--wp--custom--header--box-brand: on)) or style(--wp--custom--header--box-ground: soft) {
+
+				&:not(.has-background, .ext-brand) .ext-site-header__brand {
+					--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak);
+					--wp--custom--color--text-brand: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong);
+					--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
+					--wp--custom--color--stroke-focus: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-brand-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--text-brand-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
+					--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--background-raised: var(--wp--custom--color--overlay-media);
+					--wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover);
+					--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--active--color--background: var(--wp--custom--color--fill-media-strong-active);
+					--wp--custom--elements--button--active--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--text-on-media);
+				}
+
+				/* Only generated logos are one colour on transparency; an uploaded one would turn into a white slab. */
+				& .wp-block-site-logo:has(img:is([src*="extendify-demo-"], [src*="ext-custom-logo-"])) {
+					filter: brightness(0) invert(1);
+				}
+			}
+
+			@container (not style(--wp--custom--header--box-extras: on)) or style(--wp--custom--header--box-ground: soft) {
+
+				&:not(.has-background, .ext-brand) .ext-nav-extras {
+					--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak);
+					--wp--custom--color--text-brand: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong);
+					--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
+					--wp--custom--color--stroke-focus: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-brand-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--text-brand-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
+					--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--background-raised: var(--wp--custom--color--overlay-media);
+					--wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover);
+					--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--active--color--background: var(--wp--custom--color--fill-media-strong-active);
+					--wp--custom--elements--button--active--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--text-on-media);
+				}
+			}
+
+			@container (not style(--wp--custom--header--box-menu: on)) or style(--wp--custom--header--box-ground: soft) {
+
+				&:not(.has-background, .ext-brand) .ext-site-header__menu > :not(.wp-block-navigation),
+				&:not(.has-background, .ext-brand) .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item > .wp-block-navigation-item__content {
+					--wp--custom--color--text-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--text-weak: var(--wp--custom--color--text-media-weak);
+					--wp--custom--color--text-brand: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--stroke-strong: var(--wp--custom--color--stroke-media-strong);
+					--wp--custom--color--stroke-weak: var(--wp--custom--color--stroke-media-weak);
+					--wp--custom--color--stroke-focus: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-brand-weak: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--text-brand-strong: var(--wp--custom--color--text-media-strong);
+					--wp--custom--color--fill-weak-hover: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--fill-weak-active: var(--wp--custom--color--fill-media-weak-active);
+					--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--fill-media-weak);
+					--wp--custom--color--fill-neutral-active: var(--wp--custom--color--fill-media-weak-hover);
+					--wp--custom--color--background-raised: var(--wp--custom--color--overlay-media);
+					--wp--custom--elements--button--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--hover--color--background: var(--wp--custom--color--fill-media-strong-hover);
+					--wp--custom--elements--button--hover--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--active--color--background: var(--wp--custom--color--fill-media-strong-active);
+					--wp--custom--elements--button--active--color--text: var(--wp--custom--color--text-on-media);
+					--wp--custom--elements--button--focus--color--background: var(--wp--custom--color--fill-media-strong);
+					--wp--custom--elements--button--focus--color--text: var(--wp--custom--color--text-on-media);
+				}
+			}
+
+			/* Over the photo a soft box keeps a hairline, since its glass fill alone vanishes. */
+			@container style(--wp--custom--header--box-menu: on) and style(--wp--custom--header--box-ground: soft) {
+
+				& .ext-site-header__menu:not(.has-background) {
+					border-width: var(--wp--custom--border-width--1);
+					border-style: solid;
+					border-color: var(--wp--custom--color--stroke-media-weak);
+					background-color: var(--wp--custom--color--fill-media-weak);
+					box-shadow: none;
+					color: var(--wp--custom--color--text-media-strong);
+				}
+			}
+
+			@container style(--wp--custom--header--box-extras: on) and style(--wp--custom--header--box-ground: soft) {
+
+				& .ext-nav-extras:has(a, button, input, svg, img):not(.has-background) {
+					border-width: var(--wp--custom--border-width--1);
+					border-style: solid;
+					border-color: var(--wp--custom--color--stroke-media-weak);
+					background-color: var(--wp--custom--color--fill-media-weak);
+					box-shadow: none;
+					color: var(--wp--custom--color--text-media-strong);
+				}
+			}
+
+			@container style(--wp--custom--header--box-brand: on) and style(--wp--custom--header--box-ground: soft) {
+
+				& .ext-site-header__row:is(.is-nowrap, .is-layout-grid) > .ext-site-header__brand:not(.has-background) {
+					border-width: var(--wp--custom--border-width--1);
+					border-style: solid;
+					border-color: var(--wp--custom--color--stroke-media-weak);
+					background-color: var(--wp--custom--color--fill-media-weak);
+					box-shadow: none;
+					color: var(--wp--custom--color--text-media-strong);
+				}
+			}
+
+			/* A box on any other ground keeps its own fill and ink; the bar's photo ink would vanish on it. */
+			@container style(--wp--custom--header--box-menu: on) and (not style(--wp--custom--header--box-ground: soft)) {
+
+				& .ext-site-header__menu:not(.has-background, .has-text-color) {
+					color: var(--wp--custom--color--text-strong);
+				}
+			}
+
+			@container style(--wp--custom--header--box-extras: on) and (not style(--wp--custom--header--box-ground: soft)) {
+
+				& .ext-nav-extras:has(a, button, input, svg, img):not(.has-background, .has-text-color) {
+					color: var(--wp--custom--color--text-strong);
+				}
+			}
+
+			@container style(--wp--custom--header--box-brand: on) and (not style(--wp--custom--header--box-ground: soft)) {
+
+				& .ext-site-header__row:is(.is-nowrap, .is-layout-grid) > .ext-site-header__brand:not(.has-background, .has-text-color) {
+					color: var(--wp--custom--color--text-strong);
+				}
+			}
+
+			/* Service colours would clash with the light ink on the photo. */
+			& .wp-block-social-links:not(.has-icon-color) .wp-social-link {
+				color: currentcolor;
+			}
+
+			/* dark-overlay.css gives a light palette's cover the inverse twins instead of the media names. */
+			@container style(--wp--custom--color-scheme: light) {
+
+				/* A container query can't read the bar's own mark, so the ink sits on the row. */
+				&:not(.has-text-color, .ext-brand) > .ext-site-header__row:not(.has-text-color) {
+					color: var(--wp--custom--color--inverse-text-strong);
+				}
+
+				@container (not style(--wp--custom--header--box-brand: on)) or style(--wp--custom--header--box-ground: soft) {
+
+					&:not(.has-background, .ext-brand) .ext-site-header__brand {
+						--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
+						--wp--custom--color--fill-brand-weak: var(--wp--custom--color--inverse-fill-brand-weak);
+						--wp--custom--color--fill-neutral-active: var(--wp--custom--color--inverse-fill-neutral-active);
+						--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);
+						--wp--custom--color--fill-weak: var(--wp--custom--color--inverse-fill-weak);
+						--wp--custom--color--fill-weak-active: var(--wp--custom--color--inverse-fill-weak-active);
+						--wp--custom--color--fill-weak-hover: var(--wp--custom--color--inverse-fill-weak-hover);
+						--wp--custom--color--icon-default: var(--wp--custom--color--inverse-icon-default);
+						--wp--custom--color--icon-brand: var(--wp--custom--color--inverse-icon-brand);
+						--wp--custom--color--icon-ink: var(--wp--custom--color--inverse-icon-ink);
+						--wp--custom--color--icon-surface: var(--wp--custom--color--inverse-icon-surface);
+						--wp--custom--color--stroke-focus: var(--wp--custom--color--inverse-stroke-focus);
+						--wp--custom--color--stroke-strong: var(--wp--custom--color--inverse-stroke-strong);
+						--wp--custom--color--stroke-weak: var(--wp--custom--color--inverse-stroke-weak);
+						--wp--custom--color--text-brand: var(--wp--custom--color--inverse-text-brand);
+						--wp--custom--color--text-brand-strong: var(--wp--custom--color--inverse-text-brand-strong);
+						--wp--custom--color--text-disabled: var(--wp--custom--color--inverse-text-disabled);
+						--wp--custom--color--text-error: var(--wp--custom--color--inverse-text-error);
+						--wp--custom--color--text-info: var(--wp--custom--color--inverse-text-info);
+						--wp--custom--color--text-inverse-strong: var(--wp--custom--color--inverse-text-inverse-strong);
+						--wp--custom--color--text-media-strong: var(--wp--custom--color--inverse-text-media-strong);
+						--wp--custom--color--text-media-weak: var(--wp--custom--color--inverse-text-media-weak);
+						--wp--custom--color--text-on-brand: var(--wp--custom--color--inverse-text-on-brand);
+						--wp--custom--color--text-on-media: var(--wp--custom--color--inverse-text-on-media);
+						--wp--custom--color--text-on-neutral: var(--wp--custom--color--inverse-text-on-neutral);
+						--wp--custom--color--text-on-status: var(--wp--custom--color--inverse-text-on-status);
+						--wp--custom--color--text-on-warning: var(--wp--custom--color--inverse-text-on-warning);
+						--wp--custom--color--text-strong: var(--wp--custom--color--inverse-text-strong);
+						--wp--custom--color--text-success: var(--wp--custom--color--inverse-text-success);
+						--wp--custom--color--text-warning: var(--wp--custom--color--inverse-text-warning);
+						--wp--custom--color--text-weak: var(--wp--custom--color--inverse-text-weak);
+						--wp--custom--color--text-weaker: var(--wp--custom--color--inverse-text-weaker);
+					}
+				}
+
+				@container (not style(--wp--custom--header--box-extras: on)) or style(--wp--custom--header--box-ground: soft) {
+
+					&:not(.has-background, .ext-brand) .ext-nav-extras {
+						--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
+						--wp--custom--color--fill-brand-weak: var(--wp--custom--color--inverse-fill-brand-weak);
+						--wp--custom--color--fill-neutral-active: var(--wp--custom--color--inverse-fill-neutral-active);
+						--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);
+						--wp--custom--color--fill-weak: var(--wp--custom--color--inverse-fill-weak);
+						--wp--custom--color--fill-weak-active: var(--wp--custom--color--inverse-fill-weak-active);
+						--wp--custom--color--fill-weak-hover: var(--wp--custom--color--inverse-fill-weak-hover);
+						--wp--custom--color--icon-default: var(--wp--custom--color--inverse-icon-default);
+						--wp--custom--color--icon-brand: var(--wp--custom--color--inverse-icon-brand);
+						--wp--custom--color--icon-ink: var(--wp--custom--color--inverse-icon-ink);
+						--wp--custom--color--icon-surface: var(--wp--custom--color--inverse-icon-surface);
+						--wp--custom--color--stroke-focus: var(--wp--custom--color--inverse-stroke-focus);
+						--wp--custom--color--stroke-strong: var(--wp--custom--color--inverse-stroke-strong);
+						--wp--custom--color--stroke-weak: var(--wp--custom--color--inverse-stroke-weak);
+						--wp--custom--color--text-brand: var(--wp--custom--color--inverse-text-brand);
+						--wp--custom--color--text-brand-strong: var(--wp--custom--color--inverse-text-brand-strong);
+						--wp--custom--color--text-disabled: var(--wp--custom--color--inverse-text-disabled);
+						--wp--custom--color--text-error: var(--wp--custom--color--inverse-text-error);
+						--wp--custom--color--text-info: var(--wp--custom--color--inverse-text-info);
+						--wp--custom--color--text-inverse-strong: var(--wp--custom--color--inverse-text-inverse-strong);
+						--wp--custom--color--text-media-strong: var(--wp--custom--color--inverse-text-media-strong);
+						--wp--custom--color--text-media-weak: var(--wp--custom--color--inverse-text-media-weak);
+						--wp--custom--color--text-on-brand: var(--wp--custom--color--inverse-text-on-brand);
+						--wp--custom--color--text-on-media: var(--wp--custom--color--inverse-text-on-media);
+						--wp--custom--color--text-on-neutral: var(--wp--custom--color--inverse-text-on-neutral);
+						--wp--custom--color--text-on-status: var(--wp--custom--color--inverse-text-on-status);
+						--wp--custom--color--text-on-warning: var(--wp--custom--color--inverse-text-on-warning);
+						--wp--custom--color--text-strong: var(--wp--custom--color--inverse-text-strong);
+						--wp--custom--color--text-success: var(--wp--custom--color--inverse-text-success);
+						--wp--custom--color--text-warning: var(--wp--custom--color--inverse-text-warning);
+						--wp--custom--color--text-weak: var(--wp--custom--color--inverse-text-weak);
+						--wp--custom--color--text-weaker: var(--wp--custom--color--inverse-text-weaker);
+					}
+				}
+
+				@container (not style(--wp--custom--header--box-menu: on)) or style(--wp--custom--header--box-ground: soft) {
+
+					&:not(.has-background, .ext-brand) .ext-site-header__menu > :not(.wp-block-navigation),
+					&:not(.has-background, .ext-brand) .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item > .wp-block-navigation-item__content {
+						--wp--custom--color--background-raised: var(--wp--custom--color--inverse-background-raised);
+						--wp--custom--color--fill-brand-weak: var(--wp--custom--color--inverse-fill-brand-weak);
+						--wp--custom--color--fill-neutral-active: var(--wp--custom--color--inverse-fill-neutral-active);
+						--wp--custom--color--fill-neutral-hover: var(--wp--custom--color--inverse-fill-neutral-hover);
+						--wp--custom--color--fill-weak: var(--wp--custom--color--inverse-fill-weak);
+						--wp--custom--color--fill-weak-active: var(--wp--custom--color--inverse-fill-weak-active);
+						--wp--custom--color--fill-weak-hover: var(--wp--custom--color--inverse-fill-weak-hover);
+						--wp--custom--color--icon-default: var(--wp--custom--color--inverse-icon-default);
+						--wp--custom--color--icon-brand: var(--wp--custom--color--inverse-icon-brand);
+						--wp--custom--color--icon-ink: var(--wp--custom--color--inverse-icon-ink);
+						--wp--custom--color--icon-surface: var(--wp--custom--color--inverse-icon-surface);
+						--wp--custom--color--stroke-focus: var(--wp--custom--color--inverse-stroke-focus);
+						--wp--custom--color--stroke-strong: var(--wp--custom--color--inverse-stroke-strong);
+						--wp--custom--color--stroke-weak: var(--wp--custom--color--inverse-stroke-weak);
+						--wp--custom--color--text-brand: var(--wp--custom--color--inverse-text-brand);
+						--wp--custom--color--text-brand-strong: var(--wp--custom--color--inverse-text-brand-strong);
+						--wp--custom--color--text-disabled: var(--wp--custom--color--inverse-text-disabled);
+						--wp--custom--color--text-error: var(--wp--custom--color--inverse-text-error);
+						--wp--custom--color--text-info: var(--wp--custom--color--inverse-text-info);
+						--wp--custom--color--text-inverse-strong: var(--wp--custom--color--inverse-text-inverse-strong);
+						--wp--custom--color--text-media-strong: var(--wp--custom--color--inverse-text-media-strong);
+						--wp--custom--color--text-media-weak: var(--wp--custom--color--inverse-text-media-weak);
+						--wp--custom--color--text-on-brand: var(--wp--custom--color--inverse-text-on-brand);
+						--wp--custom--color--text-on-media: var(--wp--custom--color--inverse-text-on-media);
+						--wp--custom--color--text-on-neutral: var(--wp--custom--color--inverse-text-on-neutral);
+						--wp--custom--color--text-on-status: var(--wp--custom--color--inverse-text-on-status);
+						--wp--custom--color--text-on-warning: var(--wp--custom--color--inverse-text-on-warning);
+						--wp--custom--color--text-strong: var(--wp--custom--color--inverse-text-strong);
+						--wp--custom--color--text-success: var(--wp--custom--color--inverse-text-success);
+						--wp--custom--color--text-warning: var(--wp--custom--color--inverse-text-warning);
+						--wp--custom--color--text-weak: var(--wp--custom--color--inverse-text-weak);
+						--wp--custom--color--text-weaker: var(--wp--custom--color--inverse-text-weaker);
+					}
+				}
+
+				@container style(--wp--custom--header--box-menu: on) and style(--wp--custom--header--box-ground: soft) {
+
+					& .ext-site-header__menu:not(.has-background) {
+						border-width: var(--wp--custom--border-width--1);
+						border-style: solid;
+						border-color: var(--wp--custom--color--inverse-stroke-weak);
+						background-color: var(--wp--custom--color--inverse-fill-weak);
+						box-shadow: none;
+						color: var(--wp--custom--color--inverse-text-strong);
+					}
+				}
+
+				@container style(--wp--custom--header--box-extras: on) and style(--wp--custom--header--box-ground: soft) {
+
+					& .ext-nav-extras:has(a, button, input, svg, img):not(.has-background) {
+						border-width: var(--wp--custom--border-width--1);
+						border-style: solid;
+						border-color: var(--wp--custom--color--inverse-stroke-weak);
+						background-color: var(--wp--custom--color--inverse-fill-weak);
+						box-shadow: none;
+						color: var(--wp--custom--color--inverse-text-strong);
+					}
+				}
+
+				@container style(--wp--custom--header--box-brand: on) and style(--wp--custom--header--box-ground: soft) {
+
+					& .ext-site-header__row:is(.is-nowrap, .is-layout-grid) > .ext-site-header__brand:not(.has-background) {
+						border-width: var(--wp--custom--border-width--1);
+						border-style: solid;
+						border-color: var(--wp--custom--color--inverse-stroke-weak);
+						background-color: var(--wp--custom--color--inverse-fill-weak);
+						box-shadow: none;
+						color: var(--wp--custom--color--inverse-text-strong);
+					}
+				}
+
+				@container (not style(--wp--custom--header--box-menu: on)) or style(--wp--custom--header--box-ground: soft) {
+
+					& .wp-block-navigation__container:not(.is-menu-open *) > .wp-block-navigation-item {
+
+						& + .wp-block-navigation-item {
+							border-inline-start-color: var(--wp--custom--color--inverse-stroke-weak);
+						}
+
+						& > .wp-block-navigation-item__content {
+							--wp--custom--color--background-base: var(--wp--custom--color--inverse-fill-weak);
+						}
+					}
 				}
 			}
 		}
 	}
-}
 
-/* A pattern's padding is inline and can't be added to, so the room sits inside it. */
-:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .alignfull).wp-block-cover:first-child > .wp-block-cover__inner-container,
-:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .ext-section.alignfull):first-child > .wp-block-cover.alignfull:first-child > .wp-block-cover__inner-container {
-	margin-block-start: var(--ext-site-header-h, var(--wp--preset--spacing--60));
-}
+	/* A pattern's padding is inline and can't be added to, so the room sits inside it. */
+	:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .alignfull).wp-block-cover:first-child > .wp-block-cover__inner-container,
+	:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > :is(.ext-supports-overlay-header, .ext-section.alignfull):first-child > .wp-block-cover.alignfull:first-child > .wp-block-cover__inner-container {
+		margin-block-start: var(--ext-site-header-h, var(--wp--preset--spacing--60));
+	}
 
-/* A cover's photo would leave a border unpainted; a plain section's ground fills it. */
-:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > .ext-supports-overlay-header:not(.wp-block-cover, :has(> .wp-block-cover.alignfull:first-child)):first-child {
-	border-block-start: var(--ext-site-header-h, var(--wp--preset--spacing--60)) solid transparent;
-	background-origin: border-box;
+	/* A cover's photo would leave a border unpainted; a plain section's ground fills it. */
+	:root:has(.wp-block-template-part > .ext-site-header--overlay) :is(main, main > .wp-block-post-content:first-child) > .ext-supports-overlay-header:not(.wp-block-cover, :has(> .wp-block-cover.alignfull:first-child)):first-child {
+		border-block-start: var(--ext-site-header-h, var(--wp--preset--spacing--60)) solid transparent;
+		background-origin: border-box;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

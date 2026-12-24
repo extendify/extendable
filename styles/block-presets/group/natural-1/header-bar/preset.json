@@ -11,8 +11,8 @@
 		},
 		"spacing": {
 			"padding": {
-				"top": "var(--wp--preset--spacing--30)",
-				"bottom": "var(--wp--preset--spacing--30)"
+				"top": "var(--wp--preset--spacing--20)",
+				"bottom": "var(--wp--preset--spacing--20)"
 			}
 		},
 		"css": "& { border-block-end: 0 solid var(--wp--custom--color--stroke-weak); } &.ext-is-scrolled { border-block-end-width: var(--wp--custom--border-width--1); }"
